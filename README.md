@@ -33,9 +33,16 @@ and application data.
    Copy-Item .env.example .env
    ```
 
-   Never commit `.env` or share its database password. `.env`, virtual
-   environments, bytecode caches, and the local media directory are ignored by
-   Git.
+   Never commit `.env` or share its credentials. For persistent photo storage,
+   configure all five `SUPABASE_*` values in `.env` using the S3 endpoint,
+   region, bucket, and server-side access keys from your Supabase Storage
+   settings. Create a private bucket; the app generates temporary signed URLs
+   when displaying images. These S3 access keys have full storage access and
+   must remain server-side.
+
+   With `DEBUG=True`, leaving all `SUPABASE_*` storage values blank uses local
+   storage for development only. Production (`DEBUG=False`) requires the full
+   Supabase Storage configuration and an HTTPS endpoint.
 
 4. Create the database tables and an administrator account:
 
@@ -53,10 +60,22 @@ and application data.
    Open `http://127.0.0.1:8000/`. Registration is at
    `http://127.0.0.1:8000/accounts/signup/`.
 
-Run the automated checks with `python manage.py check` and the test suite with
-`python manage.py test`. Django uses PostgreSQL for both the app and its test
-database; the configured PostgreSQL user must be allowed to create test
-databases.
+Run the automated checks with `python manage.py check`. Django uses PostgreSQL
+for the app and test database; the configured PostgreSQL user must be allowed
+to create test databases.
+
+## Tests
+
+Activate the virtual environment, configure a test-capable PostgreSQL database
+in `.env`, then run:
+
+```powershell
+python manage.py test
+```
+
+Listing photo tests use temporary local storage and do not upload test files to
+Supabase. The signed-URL test uses dummy credentials and makes no network
+requests.
 
 ## Account features
 
@@ -88,8 +107,10 @@ and URL routes, and Django templates.
 - **Dashboards:** sellers see listing counts and their latest listings, buyers
   see the latest published listings, administrators see listing totals.
 
-Payments and meetups are arranged by users outside the system. Uploaded photos
-are stored in the local `media/` folder (the database stores the file path).
+Payments and meetups are arranged by users outside the system. When Supabase
+Storage is configured, uploaded listing and profile photos are stored in the
+configured bucket while the database stores their object paths. Local media
+storage is available only for development with `DEBUG=True`.
 
 ### Setup steps
 

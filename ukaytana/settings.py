@@ -97,6 +97,64 @@ STATICFILES_DIRS = [BASE_DIR / "static"]
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
+supabase_storage_env = {
+    "bucket_name": os.getenv("SUPABASE_STORAGE_BUCKET", "").strip(),
+    "endpoint_url": os.getenv("SUPABASE_S3_ENDPOINT_URL", "").strip(),
+    "region_name": os.getenv("SUPABASE_S3_REGION", "").strip(),
+    "access_key": os.getenv("SUPABASE_S3_ACCESS_KEY_ID", "").strip(),
+    "secret_key": os.getenv("SUPABASE_S3_SECRET_ACCESS_KEY", "").strip(),
+}
+configured_storage_values = {
+    name: value for name, value in supabase_storage_env.items() if value
+}
+
+if configured_storage_values and len(configured_storage_values) != len(
+    supabase_storage_env
+):
+    missing_storage_values = sorted(
+        set(supabase_storage_env) - set(configured_storage_values)
+    )
+    raise ImproperlyConfigured(
+        "Set all Supabase Storage settings in .env; missing: "
+        + ", ".join(missing_storage_values)
+        + "."
+    )
+
+if configured_storage_values:
+    if not DEBUG and not supabase_storage_env["endpoint_url"].startswith("https://"):
+        raise ImproperlyConfigured(
+            "Supabase Storage must use an HTTPS endpoint when DEBUG is False."
+        )
+    STORAGES = {
+        "default": {
+            "BACKEND": "storages.backends.s3.S3Storage",
+            "OPTIONS": {
+                **supabase_storage_env,
+                "addressing_style": "path",
+                "signature_version": "s3v4",
+                "querystring_auth": True,
+                "querystring_expire": 3600,
+                "file_overwrite": False,
+            },
+        },
+        "staticfiles": {
+            "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+        },
+    }
+elif DEBUG:
+    STORAGES = {
+        "default": {
+            "BACKEND": "django.core.files.storage.FileSystemStorage",
+        },
+        "staticfiles": {
+            "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+        },
+    }
+else:
+    raise ImproperlyConfigured(
+        "Configure Supabase Storage in .env when DEBUG is False."
+    )
+
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 AUTH_USER_MODEL = "accounts.CustomUser"
