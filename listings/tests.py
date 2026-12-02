@@ -3,12 +3,14 @@ from io import BytesIO
 from tempfile import TemporaryDirectory
 from urllib.parse import parse_qs, urlsplit
 
+from django.contrib.auth.models import AnonymousUser
 from django.core.files.uploadedfile import SimpleUploadedFile
-from django.test import TestCase, override_settings
+from django.test import RequestFactory, TestCase, override_settings
 from django.urls import reverse
 from PIL import Image
 
 from accounts.models import CustomUser
+from ukaytana.views import custom_500
 
 from .forms import ListingForm
 from .models import Listing, ListingPhoto
@@ -29,6 +31,43 @@ def image_upload(name="photo.png", color=(255, 0, 0), content_type="image/png"):
     content = BytesIO()
     image.save(content, format="PNG")
     return SimpleUploadedFile(name, content.getvalue(), content_type=content_type)
+
+
+@override_settings(DEBUG=False)
+class ErrorPageTests(TestCase):
+    def test_unknown_url_uses_custom_404_page(self):
+        response = self.client.get("/this-page-does-not-exist/")
+
+        self.assertEqual(response.status_code, 404)
+        self.assertTemplateUsed(response, "404.html")
+        self.assertContains(response, "Page not found", status_code=404)
+        self.assertNotContains(response, "Traceback", status_code=404)
+
+    def test_missing_listing_id_uses_custom_404_page(self):
+        seller = CustomUser.objects.create_user(
+            username="missing-listing-seller",
+            email="missing-listing-seller@example.test",
+            password="Strong-test-password-123",
+            role=CustomUser.Role.SELLER,
+        )
+        self.client.force_login(seller)
+
+        response = self.client.get(
+            reverse("listing_detail", kwargs={"pk": 999999})
+        )
+
+        self.assertEqual(response.status_code, 404)
+        self.assertTemplateUsed(response, "404.html")
+
+    def test_custom_500_page_does_not_expose_debug_details(self):
+        request = RequestFactory().get("/failed-request/")
+        request.user = AnonymousUser()
+
+        response = custom_500(request)
+
+        self.assertEqual(response.status_code, 500)
+        self.assertIn(b"Something went wrong", response.content)
+        self.assertNotIn(b"Traceback", response.content)
 
 
 @override_settings(STORAGES=LOCAL_TEST_STORAGES)

@@ -10,3 +10,6 @@ urlpatterns = [
     path("", include("listings.urls")),
     path("", include("dashboard.urls")),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+handler404 = "ukaytana.views.custom_404"
+handler500 = "ukaytana.views.custom_500"

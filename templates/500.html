@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Something went wrong | UkayTaNa{% endblock %}
+
+{% block content %}
+    <section class="empty-state">
+        <h1>Something went wrong</h1>
+        <p>We couldn't complete your request. Please try again later.</p>
+        <a href="{% url 'listing_browse' %}">Browse listings</a>
+    </section>
+{% endblock %}
