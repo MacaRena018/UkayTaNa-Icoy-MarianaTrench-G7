@@ -80,6 +80,40 @@ class SellerListingListView(RoleRequiredMixin, ListView):
         return context
 
 
+class AdminListingListView(RoleRequiredMixin, ListView):
+    """Read: all listings for administrators, filterable by status."""
+
+    allowed_role = Role.ADMIN
+    template_name = "listings/admin_listings.html"
+    context_object_name = "listings"
+    paginate_by = 12
+
+    def get_queryset(self):
+        queryset = _with_photos(Listing.objects.all())
+        self.current_status = self.request.GET.get("status", "")
+        if self.current_status in Status.values:
+            queryset = queryset.filter(status=self.current_status)
+        else:
+            self.current_status = ""
+        return queryset
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        counts = dict(
+            Listing.objects.order_by()
+            .values_list("status")
+            .annotate(total=Count("pk"))
+        )
+        context["current_status"] = self.current_status
+        context["status_tabs"] = [
+            ("", "All", sum(counts.values())),
+            (Status.DRAFT, "Drafts", counts.get(Status.DRAFT, 0)),
+            (Status.PUBLISHED, "Published", counts.get(Status.PUBLISHED, 0)),
+            (Status.SOLD, "Sold", counts.get(Status.SOLD, 0)),
+        ]
+        return context
+
+
 class ListingSaveMixin:
     """Shared save logic for create and update (listing + photos together)."""
 

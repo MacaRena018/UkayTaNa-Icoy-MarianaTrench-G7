@@ -18,7 +18,8 @@
                 <span class="nav-greeting">Hi, {{ user.first_name|default:user.username }}</span>
                 <a href="{% url 'dashboard' %}">Dashboard</a>
                 {% if user.role == 'SELLER' %}<a href="{% url 'my_listings' %}">My listings</a>
-                {% elif user.role == 'BUYER' %}<a href="{% url 'listing_browse' %}">Browse</a>{% endif %}
+                {% elif user.role == 'BUYER' %}<a href="{% url 'listing_browse' %}">Browse</a>
+                {% elif user.role == 'ADMIN' %}<a href="{% url 'admin_listings' %}">Manage listings</a>{% endif %}
                 <a href="{% url 'profile' %}">My profile</a>
                 <form method="post" action="{% url 'logout' %}" class="logout-form">
                     {% csrf_token %}
