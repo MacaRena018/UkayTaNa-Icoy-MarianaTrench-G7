@@ -105,7 +105,8 @@ and URL routes, and Django templates.
 - **Models:** `Listing` (ForeignKey to `CustomUser` as seller) and
   `ListingPhoto` (ForeignKey to `Listing`).
 - **Dashboards:** sellers see listing counts and their latest listings, buyers
-  see the latest published listings, administrators see listing totals.
+  see the latest published listings, and administrators can review all listings
+  and unpublish or delete them from the in-app listing management page.
 
 Payments and meetups are arranged by users outside the system. When Supabase
 Storage is configured, uploaded listing and profile photos are stored in the

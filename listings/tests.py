@@ -224,3 +224,104 @@ class ListingPhotoStorageTests(TestCase):
         self.assertEqual(parsed_url.netloc, "storage-project.storage.supabase.co")
         self.assertIn("/storage/v1/s3/private-listings/listings/photo.png", parsed_url.path)
         self.assertIn("X-Amz-Signature", parse_qs(parsed_url.query))
+
+
+class AdminListingManagementTests(TestCase):
+    def setUp(self):
+        self.admin = CustomUser.objects.create_user(
+            username="admin",
+            email="admin@example.test",
+            password="Strong-test-password-123",
+            role=CustomUser.Role.ADMIN,
+        )
+        self.seller = CustomUser.objects.create_user(
+            username="seller",
+            email="seller@example.test",
+            password="Strong-test-password-123",
+            role=CustomUser.Role.SELLER,
+        )
+        self.draft = self.create_listing("Draft item", Listing.Status.DRAFT)
+        self.published = self.create_listing(
+            "Published item", Listing.Status.PUBLISHED
+        )
+        self.sold = self.create_listing("Sold item", Listing.Status.SOLD)
+
+    def create_listing(self, title, status):
+        return Listing.objects.create(
+            seller=self.seller,
+            title=title,
+            category=Listing.Category.TOPS,
+            description="A listing for administrator review.",
+            size=Listing.Size.M,
+            condition=Listing.Condition.GOOD,
+            price=Decimal("150.00"),
+            status=status,
+        )
+
+    def test_admin_can_view_all_listing_statuses(self):
+        self.client.force_login(self.admin)
+
+        response = self.client.get(reverse("admin_listings"))
+
+        self.assertEqual(response.status_code, 200)
+        for listing in (self.draft, self.published, self.sold):
+            self.assertContains(response, listing.title)
+        self.assertEqual(response.context["status_tabs"][0], ("", "All", 3))
+
+    def test_admin_can_filter_listings_by_status(self):
+        self.client.force_login(self.admin)
+
+        response = self.client.get(
+            reverse("admin_listings"), {"status": Listing.Status.PUBLISHED}
+        )
+
+        self.assertContains(response, self.published.title)
+        self.assertNotContains(response, self.draft.title)
+        self.assertNotContains(response, self.sold.title)
+
+    def test_admin_listing_page_requires_login(self):
+        response = self.client.get(reverse("admin_listings"))
+
+        self.assertEqual(response.status_code, 302)
+        self.assertIn("/accounts/login/", response.url)
+
+    def test_non_admin_cannot_view_admin_listing_page(self):
+        self.client.force_login(self.seller)
+
+        response = self.client.get(reverse("admin_listings"))
+
+        self.assertRedirects(
+            response, reverse("dashboard"), fetch_redirect_response=False
+        )
+
+    def test_admin_can_unpublish_a_listing_from_management_page(self):
+        self.client.force_login(self.admin)
+
+        response = self.client.post(
+            reverse(
+                "listing_status",
+                kwargs={"pk": self.published.pk, "action": "unpublish"},
+            )
+        )
+
+        self.published.refresh_from_db()
+        self.assertRedirects(response, reverse("admin_listings"))
+        self.assertEqual(self.published.status, Listing.Status.DRAFT)
+
+    def test_admin_can_delete_a_listing_from_management_page(self):
+        self.client.force_login(self.admin)
+
+        response = self.client.post(
+            reverse("listing_delete", kwargs={"pk": self.draft.pk})
+        )
+
+        self.assertRedirects(response, reverse("admin_listings"))
+        self.assertFalse(Listing.objects.filter(pk=self.draft.pk).exists())
+
+    def test_admin_dashboard_links_to_listing_management(self):
+        self.client.force_login(self.admin)
+
+        response = self.client.get(reverse("admin_dashboard"))
+
+        self.assertContains(response, reverse("admin_listings"))
+        self.assertContains(response, "Manage listings")
