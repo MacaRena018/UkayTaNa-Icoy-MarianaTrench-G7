@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Page not found | UkayTaNa{% endblock %}
+
+{% block content %}
+    <section class="error-page" aria-labelledby="error-title">
+        <div class="error-card">
+            <div class="error-copy">
+                <p class="eyebrow">UKAYTANA · PAGE NOT FOUND</p>
+                <h1 id="error-title">Oops, this page is off the rack.</h1>
+                <p class="muted">
+                    The link may have moved, but your next favorite find is still
+                    waiting.
+                </p>
+                <div class="error-actions">
+                    {% if user.is_authenticated %}
+                        <a class="button button-primary" href="{% url 'listing_browse' %}">
+                            Browse listings
+                        </a>
+                        <a class="button button-secondary" href="{% url 'dashboard' %}">
+                            Go to dashboard
+                        </a>
+                    {% else %}
+                        <a class="button button-primary" href="{% url 'login' %}">
+                            Log in to UkayTaNa
+                        </a>
+                        <a class="button button-secondary" href="{% url 'signup' %}">
+                            Create an account
+                        </a>
+                    {% endif %}
+                </div>
+                <p class="error-note">Looks like this one didn't make it to the rack.</p>
+            </div>
+            <div class="error-art" aria-hidden="true">
+                <span class="error-number">404</span>
+                <span class="error-tag">NOT ON<br>THE RACK</span>
+                <span class="error-dot error-dot-one"></span>
+                <span class="error-dot error-dot-two"></span>
+            </div>
+        </div>
+    </section>
+{% endblock %}
