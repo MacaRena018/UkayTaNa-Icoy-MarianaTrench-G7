@@ -11,7 +11,7 @@
     <article class="stat-card"><span>Buyers</span><strong>{{ buyer_count }}</strong></article>
     <article class="stat-card"><span>Sellers</span><strong>{{ seller_count }}</strong></article>
     <article class="stat-card"><span>Suspended</span><strong>{{ suspended_count }}</strong></article>
-        <article class="stat-card"><span>Total listings</span><strong>{{ listing_count }}</strong></article>
+    <article class="stat-card"><span>Total listings</span><strong>{{ listing_count }}</strong></article>
     <article class="stat-card"><span>Published listings</span><strong>{{ published_listing_count }}</strong></article>
 </div>
 <section class="content-card dashboard-action">
@@ -20,5 +20,12 @@
         <p class="muted">Review users, update roles, and manage account access.</p>
     </div>
     <a class="button button-primary" href="{% url 'admin:accounts_customuser_changelist' %}">Manage accounts</a>
+</section>
+<section class="content-card dashboard-action">
+    <div>
+        <h2>Listing moderation</h2>
+        <p class="muted">Review all listings, unpublish items, or remove listings that violate the rules.</p>
+    </div>
+    <a class="button button-primary" href="{% url 'admin_listings' %}">Manage listings</a>
 </section>
 {% endblock %}

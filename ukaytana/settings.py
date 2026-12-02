@@ -97,9 +97,115 @@ STATICFILES_DIRS = [BASE_DIR / "static"]
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
+supabase_storage_env = {
+    "bucket_name": os.getenv("SUPABASE_STORAGE_BUCKET", "").strip(),
+    "endpoint_url": os.getenv("SUPABASE_S3_ENDPOINT_URL", "").strip(),
+    "region_name": os.getenv("SUPABASE_S3_REGION", "").strip(),
+    "access_key": os.getenv("SUPABASE_S3_ACCESS_KEY_ID", "").strip(),
+    "secret_key": os.getenv("SUPABASE_S3_SECRET_ACCESS_KEY", "").strip(),
+}
+configured_storage_values = {
+    name: value for name, value in supabase_storage_env.items() if value
+}
+
+if configured_storage_values and len(configured_storage_values) != len(
+    supabase_storage_env
+):
+    missing_storage_values = sorted(
+        set(supabase_storage_env) - set(configured_storage_values)
+    )
+    raise ImproperlyConfigured(
+        "Set all Supabase Storage settings in .env; missing: "
+        + ", ".join(missing_storage_values)
+        + "."
+    )
+
+if configured_storage_values:
+    if not DEBUG and not supabase_storage_env["endpoint_url"].startswith("https://"):
+        raise ImproperlyConfigured(
+            "Supabase Storage must use an HTTPS endpoint when DEBUG is False."
+        )
+    STORAGES = {
+        "default": {
+            "BACKEND": "storages.backends.s3.S3Storage",
+            "OPTIONS": {
+                **supabase_storage_env,
+                "addressing_style": "path",
+                "signature_version": "s3v4",
+                "querystring_auth": True,
+                "querystring_expire": 3600,
+                "file_overwrite": False,
+            },
+        },
+        "staticfiles": {
+            "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+        },
+    }
+elif DEBUG:
+    STORAGES = {
+        "default": {
+            "BACKEND": "django.core.files.storage.FileSystemStorage",
+        },
+        "staticfiles": {
+            "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+        },
+    }
+else:
+    raise ImproperlyConfigured(
+        "Configure Supabase Storage in .env when DEBUG is False."
+    )
+
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 AUTH_USER_MODEL = "accounts.CustomUser"
 LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "dashboard"
 LOGOUT_REDIRECT_URL = "login"
+
+SMTP_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+EMAIL_BACKEND = os.getenv("EMAIL_BACKEND") or (
+    "django.core.mail.backends.console.EmailBackend"
+    if DEBUG
+    else SMTP_BACKEND
+)
+EMAIL_HOST = os.getenv("EMAIL_HOST", "").strip()
+try:
+    EMAIL_PORT = int(os.getenv("EMAIL_PORT", "587"))
+except ValueError as exc:
+    raise ImproperlyConfigured("EMAIL_PORT must be an integer.") from exc
+EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER", "")
+EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "")
+EMAIL_USE_TLS = os.getenv(
+    "EMAIL_USE_TLS", "false" if DEBUG else "true"
+).lower() in {"true", "1", "yes"}
+EMAIL_USE_SSL = os.getenv("EMAIL_USE_SSL", "false").lower() in {
+    "true",
+    "1",
+    "yes",
+}
+DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "").strip()
+if DEBUG and not DEFAULT_FROM_EMAIL:
+    DEFAULT_FROM_EMAIL = "webmaster@localhost"
+
+if EMAIL_USE_TLS and EMAIL_USE_SSL:
+    raise ImproperlyConfigured("Use either EMAIL_USE_TLS or EMAIL_USE_SSL, not both.")
+
+if not DEBUG and EMAIL_BACKEND == SMTP_BACKEND:
+    missing_email_settings = [
+        name
+        for name, value in (
+            ("EMAIL_HOST", EMAIL_HOST),
+            ("DEFAULT_FROM_EMAIL", DEFAULT_FROM_EMAIL),
+        )
+        if not value
+    ]
+    if missing_email_settings:
+        raise ImproperlyConfigured(
+            "Set production email settings in .env: "
+            + ", ".join(missing_email_settings)
+            + "."
+        )
+    if not (EMAIL_USE_TLS or EMAIL_USE_SSL):
+        raise ImproperlyConfigured(
+            "Enable TLS or SSL for production SMTP email."
+        )

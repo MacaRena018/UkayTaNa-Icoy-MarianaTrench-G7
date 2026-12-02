@@ -33,9 +33,16 @@ and application data.
    Copy-Item .env.example .env
    ```
 
-   Never commit `.env` or share its database password. `.env`, virtual
-   environments, bytecode caches, and the local media directory are ignored by
-   Git.
+   Never commit `.env` or share its credentials. For persistent photo storage,
+   configure all five `SUPABASE_*` values in `.env` using the S3 endpoint,
+   region, bucket, and server-side access keys from your Supabase Storage
+   settings. Create a private bucket; the app generates temporary signed URLs
+   when displaying images. These S3 access keys have full storage access and
+   must remain server-side.
+
+   With `DEBUG=True`, leaving all `SUPABASE_*` storage values blank uses local
+   storage for development only. Production (`DEBUG=False`) requires the full
+   Supabase Storage configuration and an HTTPS endpoint.
 
 4. Create the database tables and an administrator account:
 
@@ -53,10 +60,27 @@ and application data.
    Open `http://127.0.0.1:8000/`. Registration is at
    `http://127.0.0.1:8000/accounts/signup/`.
 
-Run the automated checks with `python manage.py check` and the test suite with
-`python manage.py test`. Django uses PostgreSQL for both the app and its test
-database; the configured PostgreSQL user must be allowed to create test
-databases.
+Run the automated checks with `python manage.py check`. Django uses PostgreSQL
+for the app and test database; the configured PostgreSQL user must be allowed
+to create test databases.
+
+For production password reset email delivery, configure `EMAIL_HOST`,
+`EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `EMAIL_USE_TLS` or
+`EMAIL_USE_SSL`, and `DEFAULT_FROM_EMAIL` in `.env`. Use a verified sender
+address. Do not commit email credentials.
+
+## Tests
+
+Activate the virtual environment, configure a test-capable PostgreSQL database
+in `.env`, then run:
+
+```powershell
+python manage.py test
+```
+
+Listing photo tests use temporary local storage and do not upload test files to
+Supabase. The signed-URL test uses dummy credentials and makes no network
+requests.
 
 ## Account features
 
@@ -64,6 +88,9 @@ databases.
   unique email addresses, validated email, and matching passwords.
 - Django authentication with hashed passwords, login, POST logout, and
   login-protected profile pages.
+- Password recovery using time-limited reset links. In development, reset
+  emails are printed in the server console; production requires SMTP settings
+  in `.env`.
 - Role-specific dashboards with server-side access checks.
 - Personal profile viewing and editing, including seller shop details and an
   optional profile photo.
@@ -86,10 +113,13 @@ and URL routes, and Django templates.
 - **Models:** `Listing` (ForeignKey to `CustomUser` as seller) and
   `ListingPhoto` (ForeignKey to `Listing`).
 - **Dashboards:** sellers see listing counts and their latest listings, buyers
-  see the latest published listings, administrators see listing totals.
+  see the latest published listings, and administrators can review all listings
+  and unpublish or delete them from the in-app listing management page.
 
-Payments and meetups are arranged by users outside the system. Uploaded photos
-are stored in the local `media/` folder (the database stores the file path).
+Payments and meetups are arranged by users outside the system. When Supabase
+Storage is configured, uploaded listing and profile photos are stored in the
+configured bucket while the database stores their object paths. Local media
+storage is available only for development with `DEBUG=True`.
 
 ### Setup steps
 
