@@ -1,17 +1,26 @@
 {% extends "base.html" %}
 {% block title %}Edit profile · UkayTaNa{% endblock %}
 {% block content %}
-<section class="form-card form-card-wide">
-    <p class="eyebrow">YOUR ACCOUNT</p>
-    <h1>Edit profile</h1>
-    <p class="muted">Update the details associated with your account.</p>
-    <form method="post" enctype="multipart/form-data" class="account-form">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <div class="form-actions">
-            <button class="button button-primary" type="submit">Save changes</button>
-            <a class="button button-secondary" href="{% url 'profile' %}">Cancel</a>
-        </div>
-    </form>
+<section class="profile-edit-layout">
+    <aside class="profile-edit-aside">
+        <p class="eyebrow">MEMBER FILE / EDITION 01</p>
+        <span class="profile-edit-mark" aria-hidden="true">UT</span>
+        <h1>Tell your<br><em>own story.</em></h1>
+        <p>Keep your details current so your place in the local ukay community feels like yours.</p>
+        <a class="profile-edit-back" href="{% url 'profile' %}">← Back to profile</a>
+    </aside>
+    <section class="form-card form-card-wide profile-edit-form">
+        <p class="eyebrow">YOUR ACCOUNT / PERSONAL DETAILS</p>
+        <h2>Edit profile</h2>
+        <p class="muted">Update the details associated with your account.</p>
+        <form method="post" enctype="multipart/form-data" class="account-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="form-actions">
+                <button class="button button-primary" type="submit">Save changes</button>
+                <a class="button button-secondary" href="{% url 'profile' %}">Cancel</a>
+            </div>
+        </form>
+    </section>
 </section>
 {% endblock %}
