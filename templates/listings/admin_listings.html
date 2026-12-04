@@ -1,32 +1,51 @@
 {% extends "base.html" %}
 {% block title %}Manage listings · UkayTaNa{% endblock %}
 {% block content %}
-<section class="section-heading">
-    <div>
-        <p class="eyebrow">ADMINISTRATION</p>
-        <h1>Manage listings</h1>
+<section class="inventory-hero inventory-hero-admin">
+    <div class="inventory-hero-copy">
+        <p class="eyebrow">UKAYTANA / CONTROL DESK <span>— LISTING ARCHIVE</span></p>
+        <h1>Manage listings<span>.</span></h1>
+        <p>Review the shared rack, check each record, and keep the marketplace in good shape.</p>
+    </div>
+    <div class="inventory-hero-side">
+        <div class="inventory-roundel" aria-hidden="true"><span>COMMUNITY<br>RACK</span><strong>02</strong></div>
+        <span class="inventory-side-note">MODERATION / CEBU</span>
     </div>
 </section>
 <nav class="tabs" aria-label="Filter by status">
     {% for value, label, total in status_tabs %}
-    <a class="{% if value == current_status %}active{% endif %}" href="?{% if value %}status={{ value }}{% endif %}">{{ label }} ({{ total }})</a>
+    <a class="{% if value == current_status %}active{% endif %}" {% if value == current_status %}aria-current="page"{% endif %} href="?{% if value %}status={{ value }}{% endif %}">
+        <span>{{ label }}</span><span class="tab-count">{{ total }}</span>
+    </a>
     {% endfor %}
 </nav>
 {% if listings %}
-<div class="listing-grid">
+<section class="inventory-rack-heading" aria-label="Listing inventory">
+    <div>
+        <p class="eyebrow">COMMUNITY RACK / {% if current_status %}{{ current_status|upper }}{% else %}ALL LISTINGS{% endif %}</p>
+        <h2>{% if current_status %}{{ current_status|title }} finds{% else %}Every piece, in circulation{% endif %}</h2>
+    </div>
+    <p class="inventory-rack-total"><strong>{{ page_obj.paginator.count }}</strong><span>PIECE{{ page_obj.paginator.count|pluralize|upper }} IN THIS VIEW</span></p>
+</section>
+<div class="listing-grid inventory-grid">
     {% for listing in listings %}
     <div class="listing-cell">
         {% include "listings/_card.html" %}
-        <div class="listing-actions">
-            <span class="badge badge-{{ listing.status|lower }}">{{ listing.get_status_display }}</span>
+        <div class="listing-management">
+            <div class="listing-management-heading">
+                <span class="badge badge-{{ listing.status|lower }}">{{ listing.get_status_display }}</span>
+                <span class="listing-record">UPDATED {{ listing.updated_at|date:"M d" }}</span>
+            </div>
+            <div class="listing-actions">
             {% if listing.is_published %}
             <form method="post" action="{% url 'listing_status' listing.pk 'unpublish' %}">
                 {% csrf_token %}
-                <button class="link-btn" type="submit">Unpublish</button>
+                <button class="listing-action" type="submit">Unpublish</button>
             </form>
             {% endif %}
-            <a href="{% url 'listing_detail' listing.pk %}">View</a>
-            <a class="danger" href="{% url 'listing_delete' listing.pk %}">Delete</a>
+            <a class="listing-action" href="{% url 'listing_detail' listing.pk %}">View listing</a>
+            <a class="listing-action listing-action-danger" href="{% url 'listing_delete' listing.pk %}">Delete</a>
+            </div>
         </div>
     </div>
     {% endfor %}

@@ -1,34 +1,41 @@
 {% extends "base.html" %}
 {% block title %}My profile · UkayTaNa{% endblock %}
 {% block content %}
-<section class="content-card">
-    <div class="section-heading">
-        <div>
-            <p class="eyebrow">YOUR ACCOUNT</p>
-            <h1>My profile</h1>
-            <p class="muted">Your profile details are only visible to you.</p>
+<section class="profile-layout">
+    <aside class="profile-art">
+        <p class="eyebrow">UKAYTANA / MEMBER FILE</p>
+        <div class="profile-portrait">
+            {% if user.profile_photo %}
+                <img class="profile-photo" src="{{ user.profile_photo.url }}" alt="Profile photo">
+            {% else %}
+                <div class="profile-placeholder" aria-hidden="true">{{ user.first_name|default:user.username|first|upper }}</div>
+            {% endif %}
         </div>
-        <a class="button button-primary" href="{% url 'profile_edit' %}">Edit profile</a>
-    </div>
-    <div class="profile-summary">
-        {% if user.profile_photo %}
-            <img class="profile-photo" src="{{ user.profile_photo.url }}" alt="Profile photo">
-        {% else %}
-            <div class="profile-placeholder" aria-hidden="true">{{ user.first_name|default:user.username|first|upper }}</div>
-        {% endif %}
-        <div>
-            <h2>{{ user.get_full_name|default:user.username }}</h2>
-            <p class="muted">@{{ user.username }} · {{ user.get_role_display }}</p>
+        <span class="profile-role-stamp">{{ user.get_role_display|upper }}<br>MEMBER</span>
+        <h1>{{ user.get_full_name|default:user.username }}</h1>
+        <p class="profile-handle">@{{ user.username }}</p>
+        <div class="profile-art-rule"><span>FILE NO.</span><strong>UT—{{ user.pk|stringformat:"03d" }}</strong></div>
+        <span class="profile-art-side-note" aria-hidden="true">PRE-LOVED / LOCALLY FOUND</span>
+    </aside>
+    <div class="profile-record">
+        <div class="profile-record-heading">
+            <div>
+                <p class="eyebrow">PERSONAL ARCHIVE / 01</p>
+                <h2>Your details</h2>
+                <p class="muted">Your profile details are only visible to you.</p>
+            </div>
+            <a class="button button-primary" href="{% url 'profile_edit' %}">Edit profile <span aria-hidden="true">↗</span></a>
         </div>
+        <dl class="profile-details">
+            <div><dt>Email</dt><dd>{{ user.email }}</dd></div>
+            <div><dt>Contact number</dt><dd>{{ user.contact_number|default:"Not set" }}</dd></div>
+            <div><dt>Location</dt><dd>{% if user.barangay %}{{ user.barangay }}, {% endif %}{{ user.city|default:"Not set" }}</dd></div>
+            {% if user.role == "SELLER" %}
+                <div><dt>Shop name</dt><dd>{{ user.shop_name|default:"Not set" }}</dd></div>
+            {% endif %}
+            <div><dt>About</dt><dd>{{ user.bio|default:"Not set" }}</dd></div>
+        </dl>
+        <p class="profile-record-footer"><span>UKAYTANA / CEBU</span><span>MEMBER RECORD · KEEP IT CURRENT</span></p>
     </div>
-    <dl class="profile-details">
-        <div><dt>Email</dt><dd>{{ user.email }}</dd></div>
-        <div><dt>Contact number</dt><dd>{{ user.contact_number|default:"Not set" }}</dd></div>
-        <div><dt>Location</dt><dd>{% if user.barangay %}{{ user.barangay }}, {% endif %}{{ user.city|default:"Not set" }}</dd></div>
-        {% if user.role == "SELLER" %}
-            <div><dt>Shop name</dt><dd>{{ user.shop_name|default:"Not set" }}</dd></div>
-        {% endif %}
-        <div><dt>About</dt><dd>{{ user.bio|default:"Not set" }}</dd></div>
-    </dl>
 </section>
 {% endblock %}
