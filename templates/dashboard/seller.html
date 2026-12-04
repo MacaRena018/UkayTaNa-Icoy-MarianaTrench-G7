@@ -1,35 +1,56 @@
 {% extends "base.html" %}
 {% block title %}Seller dashboard · UkayTaNa{% endblock %}
 {% block content %}
-<section class="welcome-panel">
-    <p class="eyebrow">SELLER DASHBOARD</p>
-    <h1>{{ user.shop_name|default:"My shop" }}</h1>
-    <p>Manage your seller profile and get ready to share your finds.</p>
-</section>
-<div class="dashboard-grid">
-    <article class="content-card">
-        <p class="eyebrow">YOUR SHOP</p>
-        <h2>Listings</h2>
-        <p class="muted">{{ published_count }} published · {{ draft_count }} draft · {{ sold_count }} sold</p>
-        <a class="button button-primary" href="{% url 'my_listings' %}">Manage my listings</a>
-    </article>
-    <article class="content-card">
-        <p class="eyebrow">YOUR COMMUNITY</p>
-        <h2>Buyer messages</h2>
-        <p class="muted">Messages from interested shoppers will appear here.</p>
-    </article>
-</div>
-{% if recent_listings %}
-<h2 class="dash-heading">Your latest listings</h2>
-<div class="listing-grid">
-    {% for listing in recent_listings %}{% include "listings/_card.html" %}{% endfor %}
-</div>
-{% endif %}
-<section class="content-card dashboard-action">
-    <div>
-        <h2>Make your shop stand out</h2>
-        <p class="muted">Keep your shop name, contact details, and bio current.</p>
+<section class="seller-hero">
+    <div class="seller-hero-copy">
+        <p class="eyebrow">SELLER ATELIER <span>— SHOP FILE / 01</span></p>
+        <h1>{{ user.shop_name|default:"My shop" }}</h1>
+        <p>Your pieces have a past. Give them a next chapter with shoppers across Cebu.</p>
+        <div class="seller-hero-actions">
+            <a class="button button-secondary" href="{% url 'my_listings' %}">Open inventory <span aria-hidden="true">↗</span></a>
+            <a class="seller-text-link" href="{% url 'profile_edit' %}">Edit shop profile</a>
+        </div>
+        <span class="seller-hero-footnote">LOCAL GOODS / ONE-OFF INVENTORY / BUILT TO BE WORN AGAIN</span>
     </div>
-    <a class="button button-primary" href="{% url 'profile_edit' %}">Edit shop profile</a>
+    <div class="seller-statboard" aria-label="Listing status summary">
+        <div class="seller-stat seller-stat-live">
+            <span>01 / ON THE RACK</span>
+            <strong>{{ published_count }}</strong>
+            <small>Published</small>
+        </div>
+        <div class="seller-stat">
+            <span>02 / IN THE BACK</span>
+            <strong>{{ draft_count }}</strong>
+            <small>Drafts</small>
+        </div>
+        <div class="seller-stat">
+            <span>03 / FOUND A HOME</span>
+            <strong>{{ sold_count }}</strong>
+            <small>Sold</small>
+        </div>
+        <div class="seller-statboard-stamp" aria-hidden="true">SHOP<br>RECORD<br>UT—01</div>
+    </div>
+</section>
+
+<section class="seller-rack">
+    <div class="seller-rack-heading">
+        <div>
+            <p class="eyebrow">YOUR INVENTORY <span>/ LAST THREE ENTRIES</span></p>
+            <h2>Recent arrivals<span>.</span></h2>
+        </div>
+        <a class="seller-rack-link" href="{% url 'listing_create' %}">Add a find <span aria-hidden="true">↗</span></a>
+    </div>
+    {% if recent_listings %}
+    <div class="listing-grid">
+        {% for listing in recent_listings %}{% include "listings/_card.html" %}{% endfor %}
+    </div>
+    {% else %}
+    <section class="seller-empty-rack">
+        <p class="eyebrow">YOUR FIRST ENTRY</p>
+        <h2>The rack is ready for its first find.</h2>
+        <p class="muted">Add a photo and a few details to introduce your first piece.</p>
+        <a class="button button-primary" href="{% url 'listing_create' %}">Create a listing</a>
+    </section>
+    {% endif %}
 </section>
 {% endblock %}

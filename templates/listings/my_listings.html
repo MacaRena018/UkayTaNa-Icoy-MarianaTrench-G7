@@ -1,33 +1,51 @@
 {% extends "base.html" %}
 {% block title %}My listings · UkayTaNa{% endblock %}
 {% block content %}
-<section class="section-heading">
-    <div>
-        <p class="eyebrow">YOUR SHOP</p>
-        <h1>My listings</h1>
+<section class="inventory-hero inventory-hero-seller">
+    <div class="inventory-hero-copy">
+        <p class="eyebrow">SELLER ATELIER <span>— INVENTORY RECORD</span></p>
+        <h1>My listings<span>.</span></h1>
+        <p>Every piece has a place. Keep your rack current, or send a new find into circulation.</p>
     </div>
-    <a class="button button-primary" href="{% url 'listing_create' %}">+ New listing</a>
+    <div class="inventory-hero-side">
+        <div class="inventory-roundel" aria-hidden="true"><span>SHOP<br>FILE</span><strong>01</strong></div>
+        <a class="button button-primary" href="{% url 'listing_create' %}">+ Add a find</a>
+    </div>
 </section>
 <nav class="tabs" aria-label="Filter by status">
     {% for value, label, total in status_tabs %}
-    <a class="{% if value == current_status %}active{% endif %}" href="?{% if value %}status={{ value }}{% endif %}">{{ label }} ({{ total }})</a>
+    <a class="{% if value == current_status %}active{% endif %}" {% if value == current_status %}aria-current="page"{% endif %} href="?{% if value %}status={{ value }}{% endif %}">
+        <span>{{ label }}</span><span class="tab-count">{{ total }}</span>
+    </a>
     {% endfor %}
 </nav>
 {% if listings %}
-<div class="listing-grid">
+<section class="inventory-rack-heading" aria-label="Listing inventory">
+    <div>
+        <p class="eyebrow">INVENTORY / {% if current_status %}{{ current_status|upper }}{% else %}ALL FINDS{% endif %}</p>
+        <h2>{% if current_status %}{{ current_status|title }} finds{% else %}Every piece, in rotation{% endif %}</h2>
+    </div>
+    <p class="inventory-rack-total"><strong>{{ page_obj.paginator.count }}</strong><span>PIECE{{ page_obj.paginator.count|pluralize|upper }} IN THIS VIEW</span></p>
+</section>
+<div class="listing-grid inventory-grid">
     {% for listing in listings %}
-      <div class="listing-cell">
+      <div class="listing-cell listing-cell-owner">
         {% include "listings/_card.html" %}
-        <div class="listing-actions">
-            <span class="badge badge-{{ listing.status|lower }}">{{ listing.get_status_display }}</span>
+        <div class="listing-management">
+            <div class="listing-management-heading">
+                <span class="badge badge-{{ listing.status|lower }}">{{ listing.get_status_display }}</span>
+                <span class="listing-record">UPDATED {{ listing.updated_at|date:"M d" }}</span>
+            </div>
+            <div class="listing-actions">
             {% if listing.is_draft %}
-                <form method="post" action="{% url 'listing_status' listing.pk 'publish' %}">{% csrf_token %}<button class="link-btn">Publish</button></form>
+                <form method="post" action="{% url 'listing_status' listing.pk 'publish' %}">{% csrf_token %}<button class="listing-action listing-action-publish" type="submit">Publish</button></form>
             {% elif listing.is_published %}
-                <form method="post" action="{% url 'listing_status' listing.pk 'unpublish' %}">{% csrf_token %}<button class="link-btn">Unpublish</button></form>
-                <form method="post" action="{% url 'listing_status' listing.pk 'sold' %}">{% csrf_token %}<button class="link-btn">Mark sold</button></form>
+                <form method="post" action="{% url 'listing_status' listing.pk 'unpublish' %}">{% csrf_token %}<button class="listing-action" type="submit">Unpublish</button></form>
+                <form method="post" action="{% url 'listing_status' listing.pk 'sold' %}">{% csrf_token %}<button class="listing-action listing-action-sold" type="submit">Mark sold</button></form>
             {% endif %}
-            {% if not listing.is_sold %}<a href="{% url 'listing_edit' listing.pk %}">Edit</a>{% endif %}
-            <a class="danger" href="{% url 'listing_delete' listing.pk %}">Delete</a>
+            {% if not listing.is_sold %}<a class="listing-action" href="{% url 'listing_edit' listing.pk %}">Edit details</a>{% endif %}
+            <a class="listing-action listing-action-danger" href="{% url 'listing_delete' listing.pk %}">Delete</a>
+            </div>
         </div>
       </div>
     {% endfor %}
@@ -41,6 +59,7 @@
 {% endif %}
 {% else %}
 <section class="content-card empty-state">
+    <p class="eyebrow">THIS RACK IS CLEAR</p>
     <h2>No listings here yet</h2>
     <p class="muted">Post your first ukay find to reach shoppers across Cebu.</p>
     <a class="button button-primary" href="{% url 'listing_create' %}">Create a listing</a>

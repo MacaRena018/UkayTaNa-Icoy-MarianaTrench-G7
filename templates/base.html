@@ -7,6 +7,7 @@
     <title>{% block title %}UkayTaNa – Find Ukay-Ukay in Cebu{% endblock %}</title>
     {% load static %}
     <link rel="stylesheet" href="{% static 'css/site.css' %}">
+    <script src="{% static 'js/site.js' %}" defer></script>
 </head>
 <body>
     <header class="site-header">
@@ -46,7 +47,10 @@
         {% block content %}{% endblock %}
     </main>
     <footer class="site-footer">
-        <p>UkayTaNa · Discover and support local ukay-ukay shops in Cebu</p>
+        <div class="footer-inner">
+            <p><strong>UkayTaNa</strong> · Discover and support local ukay-ukay shops in Cebu</p>
+            <span>PRE-LOVED / LOCALLY FOUND</span>
+        </div>
     </footer>
 </body>
 </html>

@@ -1,35 +1,85 @@
 {% extends "base.html" %}
 {% block title %}Buyer dashboard · UkayTaNa{% endblock %}
 {% block content %}
-<section class="welcome-panel">
-    <p class="eyebrow">BUYER DASHBOARD</p>
-    <h1>Welcome, {{ user.first_name|default:user.username }}.</h1>
-    <p>Discover secondhand style and local shops across Cebu.</p>
-</section>
-<div class="dashboard-grid">
-    <article class="content-card">
-        <p class="eyebrow">FOR YOU</p>
-        <h2>Featured finds</h2>
-        <p class="muted">Fresh listings from local sellers.</p>
-        <a class="button button-primary" href="{% url 'listing_browse' %}">Browse all listings</a>
-    </article>
-    <article class="content-card">
-        <p class="eyebrow">AROUND {{ user.city|upper }}</p>
-        <h2>Nearby stores</h2>
-        <p class="muted">Explore verified ukay-ukay shops in your area.</p>
-    </article>
-</div>
-{% if featured_listings %}
-<h2 class="dash-heading">Latest listings</h2>
-<div class="listing-grid">
-    {% for listing in featured_listings %}{% include "listings/_card.html" %}{% endfor %}
-</div>
-{% endif %}
-<section class="content-card dashboard-action">
-    <div>
-        <h2>Keep your account up to date</h2>
-        <p class="muted">Add your contact details and location to personalize your experience.</p>
+{% with spotlight=featured_listings|first %}
+<section class="buyer-hero">
+    <div class="buyer-hero-copy">
+        <p class="eyebrow">UKAYTANA FIELD NOTES <span>— CEBU / 01</span></p>
+        <h1>Good finds.<br><em>Longer stories.</em></h1>
+        <p class="buyer-hero-welcome">A rack full of second chances, picked for curious closets. Welcome back, {{ user.first_name|default:user.username }}.</p>
+        <a class="button button-secondary" href="{% url 'listing_browse' %}">Open the rack <span aria-hidden="true">↗</span></a>
+        <div class="buyer-hero-notes" aria-label="UkayTaNa values">
+            <span>01 <b>LOCAL FINDS</b></span>
+            <span>02 <b>ONE OF ONE</b></span>
+            <span>03 <b>WORN AGAIN</b></span>
+        </div>
     </div>
-    <a class="button button-primary" href="{% url 'profile' %}">View my profile</a>
+    <div class="buyer-hero-visual" data-tilt>
+        {% if spotlight %}
+            {% with cover=spotlight.photos.all|first %}
+                {% if cover %}
+                    <img src="{{ cover.image.url }}" alt="{{ spotlight.title }}">
+                {% else %}
+                    <div class="buyer-hero-placeholder"><span>THE CEBU<br>SECOND-LIFE<br>INDEX</span></div>
+                {% endif %}
+            {% endwith %}
+            <span class="buyer-hero-photo-label">LATEST FROM THE RACK <b>NO. 01</b></span>
+            <a class="buyer-spotlight" href="{% url 'listing_detail' spotlight.pk %}">
+                <span class="buyer-spotlight-kicker">{{ spotlight.get_category_display }} · {{ spotlight.get_condition_display }}</span>
+                <span class="buyer-spotlight-title">{{ spotlight.title }}</span>
+                <span class="buyer-spotlight-price">₱{{ spotlight.price|floatformat:2 }} <span aria-hidden="true">↗</span></span>
+            </a>
+        {% else %}
+            <div class="buyer-hero-placeholder"><span>THE CEBU<br>SECOND-LIFE<br>INDEX</span></div>
+            <span class="buyer-hero-photo-label">A FRESH PAGE <b>NO. 01</b></span>
+            <div class="buyer-spotlight buyer-spotlight-empty">
+                <span class="buyer-spotlight-kicker">THE RACK IS WAITING</span>
+                <span class="buyer-spotlight-title">Your next find starts here.</span>
+                <a class="buyer-spotlight-price" href="{% url 'listing_browse' %}">Browse all listings <span aria-hidden="true">↗</span></a>
+            </div>
+        {% endif %}
+        <div class="buyer-hero-stamp" aria-hidden="true"><span>FOUND<br>IN CEBU</span><b>01</b></div>
+        <span class="buyer-hero-side-note" aria-hidden="true">PRE-LOVED / RE-WORN / RE-FOUND</span>
+    </div>
+</section>
+{% endwith %}
+
+<div class="rack-ticker" aria-hidden="true">
+    <div class="rack-ticker-track">
+        <span>SECOND LIFE <i>✳</i> LOCAL FINDS <i>✳</i> NO TWO ALIKE <i>✳</i> CEBU RACK <i>✳</i> WEAR IT AGAIN <i>✳</i></span>
+        <span>SECOND LIFE <i>✳</i> LOCAL FINDS <i>✳</i> NO TWO ALIKE <i>✳</i> CEBU RACK <i>✳</i> WEAR IT AGAIN <i>✳</i></span>
+    </div>
+</div>
+
+{% if featured_listings %}
+<section class="buyer-rack">
+    <div class="buyer-rack-heading">
+        <div>
+            <p class="eyebrow">THE CURRENT EDITION <span> / {{ featured_listings|length }} FINDS</span></p>
+            <h2>Fresh off the rack<span>.</span></h2>
+        </div>
+        <a class="buyer-rack-link" href="{% url 'listing_browse' %}">See every find <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="listing-grid">
+        {% for listing in featured_listings|slice:"1:" %}{% include "listings/_card.html" %}{% endfor %}
+    </div>
+</section>
+{% else %}
+<section class="buyer-empty-rack">
+    <p class="eyebrow">THE NEXT EDITION IS YOURS</p>
+    <h2>No finds on the rack just yet.</h2>
+    <p class="muted">Check back soon, or browse the full collection.</p>
+    <a class="button button-primary" href="{% url 'listing_browse' %}">Browse listings</a>
+</section>
+{% endif %}
+
+<section class="buyer-profile-note">
+    <span class="buyer-profile-index">YOUR<br>FIELD<br>NOTE</span>
+    <div>
+        <p class="eyebrow">MAKE IT PERSONAL</p>
+        <h2>Keep your details in the loop.</h2>
+        <p class="muted">Add your contact details and location so local sellers know where to find you.</p>
+    </div>
+    <a class="button button-primary" href="{% url 'profile' %}">View my profile <span aria-hidden="true">↗</span></a>
 </section>
 {% endblock %}

@@ -1,31 +1,41 @@
 {% extends "base.html" %}
 {% block title %}Administrator dashboard · UkayTaNa{% endblock %}
 {% block content %}
-<section class="welcome-panel">
-    <p class="eyebrow">ADMIN DASHBOARD</p>
-    <h1>Community overview</h1>
-    <p>Manage accounts and keep the UkayTaNa community running smoothly.</p>
-</section>
-<div class="stats-grid">
-    <article class="stat-card"><span>Total users</span><strong>{{ total_users }}</strong></article>
-    <article class="stat-card"><span>Buyers</span><strong>{{ buyer_count }}</strong></article>
-    <article class="stat-card"><span>Sellers</span><strong>{{ seller_count }}</strong></article>
-    <article class="stat-card"><span>Suspended</span><strong>{{ suspended_count }}</strong></article>
-    <article class="stat-card"><span>Total listings</span><strong>{{ listing_count }}</strong></article>
-    <article class="stat-card"><span>Published listings</span><strong>{{ published_listing_count }}</strong></article>
-</div>
-<section class="content-card dashboard-action">
-    <div>
-        <h2>Account administration</h2>
-        <p class="muted">Review users, update roles, and manage account access.</p>
+<section class="admin-hero">
+    <div class="admin-hero-copy">
+        <p class="eyebrow">UKAYTANA / CONTROL DESK <span>— COMMUNITY FILE</span></p>
+        <h1>Keep the<br><em>good finds</em><br>in circulation.</h1>
+        <p>Review the people and listings that keep the local secondhand community moving.</p>
     </div>
-    <a class="button button-primary" href="{% url 'admin:accounts_customuser_changelist' %}">Manage accounts</a>
-</section>
-<section class="content-card dashboard-action">
-    <div>
-        <h2>Listing moderation</h2>
-        <p class="muted">Review all listings, unpublish items, or remove listings that violate the rules.</p>
+    <div class="admin-hero-seal" aria-hidden="true">
+        <span>COMMUNITY<br>INDEX</span>
+        <strong>{{ listing_count|stringformat:"02d" }}</strong>
+        <small>LISTING RECORDS</small>
     </div>
-    <a class="button button-primary" href="{% url 'admin_listings' %}">Manage listings</a>
+    <span class="admin-hero-serial" aria-hidden="true">UT / ADMINISTRATION / EST. CEBU</span>
+</section>
+
+<section class="admin-metrics" aria-label="Community totals">
+    <article class="stat-card"><span>People / all</span><strong>{{ total_users }}</strong><small>01</small></article>
+    <article class="stat-card"><span>People / buyers</span><strong>{{ buyer_count }}</strong><small>02</small></article>
+    <article class="stat-card"><span>People / sellers</span><strong>{{ seller_count }}</strong><small>03</small></article>
+    <article class="stat-card"><span>Access / paused</span><strong>{{ suspended_count }}</strong><small>04</small></article>
+    <article class="stat-card"><span>Rack / all listings</span><strong>{{ listing_count }}</strong><small>05</small></article>
+    <article class="stat-card"><span>Rack / published</span><strong>{{ published_listing_count }}</strong><small>06</small></article>
+</section>
+
+<section class="admin-action-grid" aria-label="Administration tools">
+    <a class="admin-action-card admin-action-people" href="{% url 'admin:accounts_customuser_changelist' %}">
+        <span class="admin-action-index">01</span>
+        <p class="eyebrow">PEOPLE / ACCESS</p>
+        <h2>Account<br>records</h2>
+        <span class="admin-action-link">Review accounts <b aria-hidden="true">↗</b></span>
+    </a>
+    <a class="admin-action-card admin-action-rack" href="{% url 'admin_listings' %}">
+        <span class="admin-action-index">02</span>
+        <p class="eyebrow">GOODS / MODERATION</p>
+        <h2>Listing<br>archive</h2>
+        <span class="admin-action-link">Review listings <b aria-hidden="true">↗</b></span>
+    </a>
 </section>
 {% endblock %}
