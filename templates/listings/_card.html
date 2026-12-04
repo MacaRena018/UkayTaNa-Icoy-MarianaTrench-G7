@@ -7,8 +7,9 @@
         {% if listing.is_sold %}<span class="badge badge-sold">Sold</span>{% endif %}
     </a>
     <div class="listing-body">
+        <p class="listing-kicker">{{ listing.get_category_display }}</p>
         <h3><a href="{% url 'listing_detail' listing.pk %}">{{ listing.title }}</a></h3>
-        <p class="listing-price">₱{{ listing.price|floatformat:2 }}</p>
+        <p class="listing-price"><span>PRICE</span> ₱{{ listing.price|floatformat:2 }}</p>
         <p class="muted listing-meta">{{ listing.get_category_display }} · Size {{ listing.get_size_display }} · {{ listing.get_condition_display }}</p>
         <p class="muted listing-meta">by {{ listing.seller.shop_name|default:listing.seller.username }}</p>
     </div>

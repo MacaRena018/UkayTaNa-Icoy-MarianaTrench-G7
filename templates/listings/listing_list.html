@@ -1,14 +1,32 @@
 {% extends "base.html" %}
 {% block title %}Browse listings · UkayTaNa{% endblock %}
 {% block content %}
-<section class="section-heading">
-    <div>
-        <p class="eyebrow">MARKETPLACE</p>
-        <h1>Browse secondhand finds</h1>
-        <p class="muted">Ukay-ukay clothing from local Cebu sellers.</p>
+<section class="browse-hero">
+    <div class="hero-copy">
+        <p class="eyebrow">The Cebu secondhand club</p>
+        <h1>Pre-loved.<br><em>Never second-rate.</em></h1>
+        <p>One-of-one pieces, found close to home. Give good clothes another story to tell.</p>
+        <a class="button button-secondary" href="#listing-filters">Dig through the rack <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+        <div class="hero-stamp">CEBU<br>FINDS<br>CLUB</div>
+        <div class="hero-ticket">
+            <span>UKAYTANA · ISSUE NO. 01</span>
+            <strong>GOOD<br>CLOTHES<br>COME BACK.</strong>
+            <small>PRE-LOVED / LOCALLY FOUND</small>
+        </div>
     </div>
 </section>
-<form method="get" class="content-card filter-bar">
+<section class="market-section" id="browse-results">
+    <div class="market-heading">
+        <div>
+            <p class="eyebrow">The current rack</p>
+            <h2>Find your next repeat wear</h2>
+        </div>
+        <p class="market-count">{{ page_obj.paginator.count }} find{{ page_obj.paginator.count|pluralize }} on the rack</p>
+    </div>
+</section>
+<form method="get" class="content-card filter-bar" id="listing-filters">
     <div class="filter-row">
         <label>Search {{ filter_form.q }}</label>
         <label>Category {{ filter_form.category }}</label>
@@ -25,7 +43,6 @@
     </div>
 </form>
 {% if listings %}
-<p class="muted">{{ page_obj.paginator.count }} listing{{ page_obj.paginator.count|pluralize }} found</p>
 <div class="listing-grid">
     {% for listing in listings %}{% include "listings/_card.html" %}{% endfor %}
 </div>
@@ -38,6 +55,7 @@
 {% endif %}
 {% else %}
 <section class="content-card empty-state">
+    <p class="eyebrow">Nothing on this rack yet</p>
     <h2>No listings found</h2>
     <p class="muted">Try clearing a filter or searching for something else.</p>
 </section>
