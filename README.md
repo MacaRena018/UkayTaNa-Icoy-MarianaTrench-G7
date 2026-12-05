@@ -64,11 +64,6 @@ Run the automated checks with `python manage.py check`. Django uses PostgreSQL
 for the app and test database; the configured PostgreSQL user must be allowed
 to create test databases.
 
-For production password reset email delivery, configure `EMAIL_HOST`,
-`EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `EMAIL_USE_TLS` or
-`EMAIL_USE_SSL`, and `DEFAULT_FROM_EMAIL` in `.env`. Use a verified sender
-address. Do not commit email credentials.
-
 ## Tests
 
 Activate the virtual environment, configure a test-capable PostgreSQL database
@@ -88,9 +83,6 @@ requests.
   unique email addresses, validated email, and matching passwords.
 - Django authentication with hashed passwords, login, POST logout, and
   login-protected profile pages.
-- Password recovery using time-limited reset links. In development, reset
-  emails are printed in the server console; production requires SMTP settings
-  in `.env`.
 - Role-specific dashboards with server-side access checks.
 - Personal profile viewing and editing, including seller shop details and an
   optional profile photo.
