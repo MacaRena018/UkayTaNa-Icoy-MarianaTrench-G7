@@ -227,3 +227,4 @@ __marimo__/
 venv/
 __pycache__/
 media/
+staticfiles/
