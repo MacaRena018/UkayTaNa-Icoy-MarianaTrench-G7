@@ -33,7 +33,7 @@ def image_upload(name="photo.png", color=(255, 0, 0), content_type="image/png"):
     return SimpleUploadedFile(name, content.getvalue(), content_type=content_type)
 
 
-@override_settings(DEBUG=False)
+@override_settings(DEBUG=False, SECURE_SSL_REDIRECT=False)
 class ErrorPageTests(TestCase):
     def test_unknown_url_uses_custom_404_page(self):
         response = self.client.get("/this-page-does-not-exist/")
