@@ -1,0 +1,926 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R] /Count 5 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 3711 >>
+stream
+BT /F2 12 Tf 0.210 0.360 0.260 rg 1 0 0 1 187.92 735.00 Tm (CEBU INSTITUTE OF TECHNOLOGY - UNIVERSITY) Tj ET
+BT /F1 11 Tf 0.320 0.400 0.350 rg 1 0 0 1 234.72 715.00 Tm (College of Computer Studies) Tj ET
+BT /F2 19 Tf 0.210 0.360 0.260 rg 1 0 0 1 128.16 687.00 Tm (FINAL SYSTEM REQUIREMENTS SPECIFICATION) Tj ET
+BT /F2 14 Tf 0.210 0.360 0.260 rg 1 0 0 1 279.12 662.00 Tm (UkayTaNa) Tj ET
+BT /F1 11 Tf 0.320 0.400 0.350 rg 1 0 0 1 137.04 641.00 Tm (A web-based marketplace for secondhand clothing listings in Cebu) Tj ET
+.60 G .5 w
+q .863 .910 .875 rg 40.00 616.00 532.00 18.00 re f Q
+40.00 616.00 m 173.00 616.00 l S
+40.00 634.00 m 40.00 616.00 l S
+BT /F2 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 623.00 Tm (Field) Tj ET
+173.00 616.00 m 572.00 616.00 l S
+173.00 634.00 m 173.00 616.00 l S
+BT /F2 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 177.00 623.00 Tm (Detail) Tj ET
+572.00 634.00 m 572.00 616.00 l S
+40.00 634.00 m 572.00 634.00 l S
+40.00 598.00 m 173.00 598.00 l S
+40.00 616.00 m 40.00 598.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 605.00 Tm (Subject and Section) Tj ET
+173.00 598.00 m 572.00 598.00 l S
+173.00 616.00 m 173.00 598.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 177.00 605.00 Tm (CSIT327 - G7) Tj ET
+572.00 616.00 m 572.00 598.00 l S
+40.00 616.00 m 572.00 616.00 l S
+40.00 580.00 m 173.00 580.00 l S
+40.00 598.00 m 40.00 580.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 587.00 Tm (Project Title) Tj ET
+173.00 580.00 m 572.00 580.00 l S
+173.00 598.00 m 173.00 580.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 177.00 587.00 Tm (UkayTaNa) Tj ET
+572.00 598.00 m 572.00 580.00 l S
+40.00 598.00 m 572.00 598.00 l S
+40.00 562.00 m 173.00 562.00 l S
+40.00 580.00 m 40.00 562.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 569.00 Tm (Proponent) Tj ET
+173.00 562.00 m 572.00 562.00 l S
+173.00 580.00 m 173.00 562.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 177.00 569.00 Tm (Icoy, Mariana Trench M.) Tj ET
+572.00 580.00 m 572.00 562.00 l S
+40.00 580.00 m 572.00 580.00 l S
+40.00 544.00 m 173.00 544.00 l S
+40.00 562.00 m 40.00 544.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 551.00 Tm (Instructor) Tj ET
+173.00 544.00 m 572.00 544.00 l S
+173.00 562.00 m 173.00 544.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 177.00 551.00 Tm (Mr. Fredrick Revilleza) Tj ET
+572.00 562.00 m 572.00 544.00 l S
+40.00 562.00 m 572.00 562.00 l S
+40.00 526.00 m 173.00 526.00 l S
+40.00 544.00 m 40.00 526.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 533.00 Tm (Document Version) Tj ET
+173.00 526.00 m 572.00 526.00 l S
+173.00 544.00 m 173.00 526.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 177.00 533.00 Tm (3.0 - Final as-built scope) Tj ET
+572.00 544.00 m 572.00 526.00 l S
+40.00 544.00 m 572.00 544.00 l S
+40.00 508.00 m 173.00 508.00 l S
+40.00 526.00 m 40.00 508.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 515.00 Tm (Date) Tj ET
+173.00 508.00 m 572.00 508.00 l S
+173.00 526.00 m 173.00 508.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 177.00 515.00 Tm (December 6, 2026) Tj ET
+572.00 526.00 m 572.00 508.00 l S
+40.00 526.00 m 572.00 526.00 l S
+40.00 490.00 m 173.00 490.00 l S
+40.00 508.00 m 40.00 490.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 497.00 Tm (Basis) Tj ET
+173.00 490.00 m 572.00 490.00 l S
+173.00 508.00 m 173.00 490.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 177.00 497.00 Tm (Repository implementation review; live deployment not independently verified) Tj ET
+572.00 508.00 m 572.00 490.00 l S
+40.00 508.00 m 572.00 508.00 l S
+.65 G .5 w
+40 28 m 572 28 l S
+BT /F1 7 Tf .35 .40 .36 rg 1 0 0 1 40 16 Tm (UkayTaNa - Final SRS) Tj ET
+BT /F1 7 Tf .35 .40 .36 rg 1 0 0 1 527 16 Tm (1 / 5) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 13112 >>
+stream
+BT /F2 14 Tf 0.210 0.360 0.260 rg 1 0 0 1 40.00 725.00 Tm (1. Purpose and Scope) Tj ET
+BT /F1 9 Tf 0.120 0.180 0.140 rg 1 0 0 1 40.00 706.00 Tm (This document defines the requirements and data model for the UkayTaNa system as implemented in the project) Tj ET
+BT /F1 9 Tf 0.120 0.180 0.140 rg 1 0 0 1 40.00 693.00 Tm (repository. It replaces proposed capabilities that are not present in the code with an explicit future-work register.) Tj ET
+BT /F1 9 Tf 0.120 0.180 0.140 rg 1 0 0 1 40.00 680.00 Tm (The repository review is not evidence that a specific production deployment is running; no live deployment URL or) Tj ET
+BT /F1 9 Tf 0.120 0.180 0.140 rg 1 0 0 1 40.00 667.00 Tm (environment was provided.) Tj ET
+BT /F1 9 Tf 0.120 0.180 0.140 rg 1 0 0 1 40.00 647.00 Tm (UkayTaNa is a Django web application where registered buyers and sellers can browse a marketplace of secondhand) Tj ET
+BT /F1 9 Tf 0.120 0.180 0.140 rg 1 0 0 1 40.00 634.00 Tm (clothing. Sellers manage their own listings; administrators use the Django administration interface and an in-app) Tj ET
+BT /F1 9 Tf 0.120 0.180 0.140 rg 1 0 0 1 40.00 621.00 Tm (listing management page. Payments, checkout, booking, and buyer-seller messaging are not handled by the current) Tj ET
+BT /F1 9 Tf 0.120 0.180 0.140 rg 1 0 0 1 40.00 608.00 Tm (system.) Tj ET
+BT /F2 14 Tf 0.210 0.360 0.260 rg 1 0 0 1 40.00 577.00 Tm (2. System Context and Technology) Tj ET
+.60 G .5 w
+q .863 .910 .875 rg 40.00 552.00 532.00 18.00 re f Q
+40.00 552.00 m 157.04 552.00 l S
+40.00 570.00 m 40.00 552.00 l S
+BT /F2 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 559.00 Tm (Area) Tj ET
+157.04 552.00 m 572.00 552.00 l S
+157.04 570.00 m 157.04 552.00 l S
+BT /F2 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 559.00 Tm (As-built description) Tj ET
+572.00 570.00 m 572.00 552.00 l S
+40.00 570.00 m 572.00 570.00 l S
+40.00 534.00 m 157.04 534.00 l S
+40.00 552.00 m 40.00 534.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 541.00 Tm (Application) Tj ET
+157.04 534.00 m 572.00 534.00 l S
+157.04 552.00 m 157.04 534.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 541.00 Tm (Python web application using Django models, views, forms, URL routes, templates, and authentication.) Tj ET
+572.00 552.00 m 572.00 534.00 l S
+40.00 552.00 m 572.00 552.00 l S
+40.00 516.00 m 157.04 516.00 l S
+40.00 534.00 m 40.00 516.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 523.00 Tm (Database) Tj ET
+157.04 516.00 m 572.00 516.00 l S
+157.04 534.00 m 157.04 516.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 523.00 Tm (PostgreSQL configured through environment variables; the README also documents Supabase-hosted PostgreSQL.) Tj ET
+572.00 534.00 m 572.00 516.00 l S
+40.00 534.00 m 572.00 534.00 l S
+40.00 489.60 m 157.04 489.60 l S
+40.00 516.00 m 40.00 489.60 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 505.00 Tm (Media storage) Tj ET
+157.04 489.60 m 572.00 489.60 l S
+157.04 516.00 m 157.04 489.60 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 505.00 Tm (Django file storage. Local media storage is used for DEBUG development; production configuration requires) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 495.80 Tm (Supabase S3-compatible storage.) Tj ET
+572.00 516.00 m 572.00 489.60 l S
+40.00 516.00 m 572.00 516.00 l S
+40.00 471.60 m 157.04 471.60 l S
+40.00 489.60 m 40.00 471.60 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 478.60 Tm (Interface) Tj ET
+157.04 471.60 m 572.00 471.60 l S
+157.04 489.60 m 157.04 471.60 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 478.60 Tm (Server-rendered HTML templates with CSS and JavaScript. Responsive CSS breakpoints are present.) Tj ET
+572.00 489.60 m 572.00 471.60 l S
+40.00 489.60 m 572.00 489.60 l S
+40.00 453.60 m 157.04 453.60 l S
+40.00 471.60 m 40.00 453.60 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 460.60 Tm (External services) Tj ET
+157.04 453.60 m 572.00 453.60 l S
+157.04 471.60 m 157.04 453.60 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 460.60 Tm (No store-map provider, payment processor, messaging service, or email-based password recovery is implemented.) Tj ET
+572.00 471.60 m 572.00 453.60 l S
+40.00 471.60 m 572.00 471.60 l S
+BT /F2 14 Tf 0.210 0.360 0.260 rg 1 0 0 1 40.00 420.60 Tm (3. User Classes and Permissions) Tj ET
+.60 G .5 w
+q .863 .910 .875 rg 40.00 395.60 532.00 18.00 re f Q
+40.00 395.60 m 157.04 395.60 l S
+40.00 413.60 m 40.00 395.60 l S
+BT /F2 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 402.60 Tm (User class) Tj ET
+157.04 395.60 m 572.00 395.60 l S
+157.04 413.60 m 157.04 395.60 l S
+BT /F2 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 402.60 Tm (Current capabilities) Tj ET
+572.00 413.60 m 572.00 395.60 l S
+40.00 413.60 m 572.00 413.60 l S
+40.00 369.20 m 157.04 369.20 l S
+40.00 395.60 m 40.00 369.20 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 384.60 Tm (Buyer) Tj ET
+157.04 369.20 m 572.00 369.20 l S
+157.04 395.60 m 157.04 369.20 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 384.60 Tm (Can browse published listings, search and filter the marketplace, view listing details, and view/edit their own) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 375.40 Tm (profile and buyer dashboard.) Tj ET
+572.00 395.60 m 572.00 369.20 l S
+40.00 395.60 m 572.00 395.60 l S
+40.00 342.80 m 157.04 342.80 l S
+40.00 369.20 m 40.00 342.80 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 358.20 Tm (Seller) Tj ET
+157.04 342.80 m 572.00 342.80 l S
+157.04 369.20 m 157.04 342.80 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 358.20 Tm (Can use buyer browsing features and create, edit, publish, unpublish, mark sold, and delete their own listings;) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 349.00 Tm (view listing counts and inventory on the seller dashboard.) Tj ET
+572.00 369.20 m 572.00 342.80 l S
+40.00 369.20 m 572.00 369.20 l S
+40.00 316.40 m 157.04 316.40 l S
+40.00 342.80 m 40.00 316.40 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 331.80 Tm (Administrator) Tj ET
+157.04 316.40 m 572.00 316.40 l S
+157.04 342.80 m 157.04 316.40 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 331.80 Tm (Can view dashboard totals, use Django admin to manage accounts, and review all listings; can unpublish or) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 322.60 Tm (delete listings through listing management.) Tj ET
+572.00 342.80 m 572.00 316.40 l S
+40.00 342.80 m 572.00 342.80 l S
+BT /F2 14 Tf 0.210 0.360 0.260 rg 1 0 0 1 40.00 283.40 Tm (4. Functional Requirements - Implemented) Tj ET
+BT /F1 9 Tf 0.120 0.180 0.140 rg 1 0 0 1 40.00 264.40 Tm (The following requirements describe behavior present in the current repository.) Tj ET
+.60 G .5 w
+q .863 .910 .875 rg 40.00 238.40 532.00 18.00 re f Q
+40.00 238.40 m 71.92 238.40 l S
+40.00 256.40 m 40.00 238.40 l S
+BT /F2 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 245.40 Tm (ID) Tj ET
+71.92 238.40 m 173.00 238.40 l S
+71.92 256.40 m 71.92 238.40 l S
+BT /F2 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 75.92 245.40 Tm (Requirement) Tj ET
+173.00 238.40 m 258.12 238.40 l S
+173.00 256.40 m 173.00 238.40 l S
+BT /F2 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 177.00 245.40 Tm (Actors) Tj ET
+258.12 238.40 m 572.00 238.40 l S
+258.12 256.40 m 258.12 238.40 l S
+BT /F2 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 262.12 245.40 Tm (Acceptance summary) Tj ET
+572.00 256.40 m 572.00 238.40 l S
+40.00 256.40 m 572.00 256.40 l S
+40.00 202.80 m 71.92 202.80 l S
+40.00 238.40 m 40.00 202.80 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 227.40 Tm (FR-01) Tj ET
+71.92 202.80 m 173.00 202.80 l S
+71.92 238.40 m 71.92 202.80 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 75.92 227.40 Tm (Account registration and) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 75.92 218.20 Tm (authentication) Tj ET
+173.00 202.80 m 258.12 202.80 l S
+173.00 238.40 m 173.00 202.80 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 177.00 227.40 Tm (Account registrant;) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 177.00 218.20 Tm (all roles) Tj ET
+258.12 202.80 m 572.00 202.80 l S
+258.12 238.40 m 258.12 202.80 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 262.12 227.40 Tm (Register with username, unique email, first and last name, password,) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 262.12 218.20 Tm (location/contact fields, and Buyer or Seller role. Seller registration requires a) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 262.12 209.00 Tm (shop name. Log in with Django authentication and log out using a POST request.) Tj ET
+572.00 238.40 m 572.00 202.80 l S
+40.00 238.40 m 572.00 238.40 l S
+40.00 158.00 m 71.92 158.00 l S
+40.00 202.80 m 40.00 158.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 191.80 Tm (FR-02) Tj ET
+71.92 158.00 m 173.00 158.00 l S
+71.92 202.80 m 71.92 158.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 75.92 191.80 Tm (Role-based access and) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 75.92 182.60 Tm (dashboards) Tj ET
+173.00 158.00 m 258.12 158.00 l S
+173.00 202.80 m 173.00 158.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 177.00 191.80 Tm (Buyer; Seller;) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 177.00 182.60 Tm (Administrator) Tj ET
+258.12 158.00 m 572.00 158.00 l S
+258.12 202.80 m 258.12 158.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 262.12 191.80 Tm (After login, route each user to the dashboard for their role and reject access to) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 262.12 182.60 Tm (role-restricted pages. Buyer dashboard shows up to six latest published listings) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 262.12 173.40 Tm (from active sellers; seller dashboard shows counts and up to three recent listings;) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 262.12 164.20 Tm (admin dashboard shows account and listing totals.) Tj ET
+572.00 202.80 m 572.00 158.00 l S
+40.00 202.80 m 572.00 202.80 l S
+40.00 122.40 m 71.92 122.40 l S
+40.00 158.00 m 40.00 122.40 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 147.00 Tm (FR-03) Tj ET
+71.92 122.40 m 173.00 122.40 l S
+71.92 158.00 m 71.92 122.40 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 75.92 147.00 Tm (Personal profile) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 75.92 137.80 Tm (management) Tj ET
+173.00 122.40 m 258.12 122.40 l S
+173.00 158.00 m 173.00 122.40 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 177.00 147.00 Tm (Buyer; Seller) Tj ET
+258.12 122.40 m 572.00 122.40 l S
+258.12 158.00 m 258.12 122.40 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 262.12 147.00 Tm (An authenticated user can view and update their own name, email, contact number,) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 262.12 137.80 Tm (barangay, city, bio, and profile photo. Seller profiles also include a shop name.) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 262.12 128.60 Tm (The profile page is not a public seller storefront.) Tj ET
+572.00 158.00 m 572.00 122.40 l S
+40.00 158.00 m 572.00 158.00 l S
+40.00 86.80 m 71.92 86.80 l S
+40.00 122.40 m 40.00 86.80 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 111.40 Tm (FR-04) Tj ET
+71.92 86.80 m 173.00 86.80 l S
+71.92 122.40 m 71.92 86.80 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 75.92 111.40 Tm (Seller listing management) Tj ET
+173.00 86.80 m 258.12 86.80 l S
+173.00 122.40 m 173.00 86.80 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 177.00 111.40 Tm (Seller) Tj ET
+258.12 86.80 m 572.00 86.80 l S
+258.12 122.40 m 258.12 86.80 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 262.12 111.40 Tm (Create, update, and delete own listings; upload/remove photos; publish eligible) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 262.12 102.20 Tm (drafts; unpublish published listings; and mark published listings as sold. Sold) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 262.12 93.00 Tm (listings cannot be edited or changed to another status.) Tj ET
+572.00 122.40 m 572.00 86.80 l S
+40.00 122.40 m 572.00 122.40 l S
+40.00 51.20 m 71.92 51.20 l S
+40.00 86.80 m 40.00 51.20 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 75.80 Tm (FR-05) Tj ET
+71.92 51.20 m 173.00 51.20 l S
+71.92 86.80 m 71.92 51.20 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 75.92 75.80 Tm (Marketplace browse and) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 75.92 66.60 Tm (discovery) Tj ET
+173.00 51.20 m 258.12 51.20 l S
+173.00 86.80 m 173.00 51.20 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 177.00 75.80 Tm (Authenticated users) Tj ET
+258.12 51.20 m 572.00 51.20 l S
+258.12 86.80 m 258.12 51.20 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 262.12 75.80 Tm (Browse published listings from active sellers, search title and description, filter) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 262.12 66.60 Tm (by category, size, condition, and price range, sort by newest/oldest/price, and) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 262.12 57.40 Tm (navigate 12 results per page.) Tj ET
+572.00 86.80 m 572.00 51.20 l S
+40.00 86.80 m 572.00 86.80 l S
+.65 G .5 w
+40 28 m 572 28 l S
+BT /F1 7 Tf .35 .40 .36 rg 1 0 0 1 40 16 Tm (UkayTaNa - Final SRS) Tj ET
+BT /F1 7 Tf .35 .40 .36 rg 1 0 0 1 527 16 Tm (2 / 5) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 14876 >>
+stream
+q .863 .910 .875 rg 40.00 730.00 532.00 18.00 re f Q
+40.00 730.00 m 71.92 730.00 l S
+40.00 748.00 m 40.00 730.00 l S
+BT /F2 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 737.00 Tm (ID) Tj ET
+71.92 730.00 m 173.00 730.00 l S
+71.92 748.00 m 71.92 730.00 l S
+BT /F2 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 75.92 737.00 Tm (Requirement) Tj ET
+173.00 730.00 m 258.12 730.00 l S
+173.00 748.00 m 173.00 730.00 l S
+BT /F2 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 177.00 737.00 Tm (Actors) Tj ET
+258.12 730.00 m 572.00 730.00 l S
+258.12 748.00 m 258.12 730.00 l S
+BT /F2 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 262.12 737.00 Tm (Acceptance summary) Tj ET
+572.00 748.00 m 572.00 730.00 l S
+40.00 748.00 m 572.00 748.00 l S
+40.00 694.40 m 71.92 694.40 l S
+40.00 730.00 m 40.00 694.40 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 719.00 Tm (FR-06) Tj ET
+71.92 694.40 m 173.00 694.40 l S
+71.92 730.00 m 71.92 694.40 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 75.92 719.00 Tm (Listing details) Tj ET
+173.00 694.40 m 258.12 694.40 l S
+173.00 730.00 m 173.00 694.40 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 177.00 719.00 Tm (Authenticated users;) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 177.00 709.80 Tm (listing owner;) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 177.00 700.60 Tm (Administrator) Tj ET
+258.12 694.40 m 572.00 694.40 l S
+258.12 730.00 m 258.12 694.40 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 262.12 719.00 Tm (Show listing photos, category, price, size, condition, date, description, seller) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 262.12 709.80 Tm (shop/name, barangay, and city. Owners and administrators may access non-public) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 262.12 700.60 Tm (listings; other users see only published listings from active sellers.) Tj ET
+572.00 730.00 m 572.00 694.40 l S
+40.00 730.00 m 572.00 730.00 l S
+40.00 658.80 m 71.92 658.80 l S
+40.00 694.40 m 40.00 658.80 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 683.40 Tm (FR-07) Tj ET
+71.92 658.80 m 173.00 658.80 l S
+71.92 694.40 m 71.92 658.80 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 75.92 683.40 Tm (Administrator account and) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 75.92 674.20 Tm (listing tools) Tj ET
+173.00 658.80 m 258.12 658.80 l S
+173.00 694.40 m 173.00 658.80 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 177.00 683.40 Tm (Administrator) Tj ET
+258.12 658.80 m 572.00 658.80 l S
+258.12 694.40 m 258.12 658.80 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 262.12 683.40 Tm (Dashboard links to Django admin account records and the application listing) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 262.12 674.20 Tm (archive. Administrators can filter listings by status, unpublish published) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 262.12 665.00 Tm (listings, and delete listings.) Tj ET
+572.00 694.40 m 572.00 658.80 l S
+40.00 694.40 m 572.00 694.40 l S
+40.00 623.20 m 71.92 623.20 l S
+40.00 658.80 m 40.00 623.20 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 647.80 Tm (FR-08) Tj ET
+71.92 623.20 m 173.00 623.20 l S
+71.92 658.80 m 71.92 623.20 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 75.92 647.80 Tm (Listing and profile image) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 75.92 638.60 Tm (handling) Tj ET
+173.00 623.20 m 258.12 623.20 l S
+173.00 658.80 m 173.00 623.20 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 177.00 647.80 Tm (Buyer; Seller) Tj ET
+258.12 623.20 m 572.00 623.20 l S
+258.12 658.80 m 258.12 623.20 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 262.12 647.80 Tm (Accept image uploads for listings and profile photos. A listing may have at most) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 262.12 638.60 Tm (five photos; each listing photo is limited to 5 MB. Configured remote storage) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 262.12 629.40 Tm (returns signed object URLs.) Tj ET
+572.00 658.80 m 572.00 623.20 l S
+40.00 658.80 m 572.00 658.80 l S
+40.00 596.80 m 71.92 596.80 l S
+40.00 623.20 m 40.00 596.80 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 612.20 Tm (FR-09) Tj ET
+71.92 596.80 m 173.00 596.80 l S
+71.92 623.20 m 71.92 596.80 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 75.92 612.20 Tm (User feedback and error) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 75.92 603.00 Tm (pages) Tj ET
+173.00 596.80 m 258.12 596.80 l S
+173.00 623.20 m 173.00 596.80 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 177.00 612.20 Tm (All users) Tj ET
+258.12 596.80 m 572.00 596.80 l S
+258.12 623.20 m 258.12 596.80 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 262.12 612.20 Tm (Show form and action feedback through Django messages and custom 404/500 pages that) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 262.12 603.00 Tm (do not expose traceback details.) Tj ET
+572.00 623.20 m 572.00 596.80 l S
+40.00 623.20 m 572.00 623.20 l S
+BT /F2 14 Tf 0.210 0.360 0.260 rg 1 0 0 1 40.00 563.80 Tm (5. Business Rules and Validation) Tj ET
+.60 G .5 w
+q .863 .910 .875 rg 40.00 538.80 532.00 18.00 re f Q
+40.00 538.80 m 157.04 538.80 l S
+40.00 556.80 m 40.00 538.80 l S
+BT /F2 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 545.80 Tm (ID) Tj ET
+157.04 538.80 m 572.00 538.80 l S
+157.04 556.80 m 157.04 538.80 l S
+BT /F2 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 545.80 Tm (Implemented rule) Tj ET
+572.00 556.80 m 572.00 538.80 l S
+40.00 556.80 m 572.00 556.80 l S
+40.00 520.80 m 157.04 520.80 l S
+40.00 538.80 m 40.00 520.80 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 527.80 Tm (BR-01) Tj ET
+157.04 520.80 m 572.00 520.80 l S
+157.04 538.80 m 157.04 520.80 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 527.80 Tm (Email is required, normalized to lowercase on account forms, and unique without regard to case.) Tj ET
+572.00 538.80 m 572.00 520.80 l S
+40.00 538.80 m 572.00 538.80 l S
+40.00 494.40 m 157.04 494.40 l S
+40.00 520.80 m 40.00 494.40 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 509.80 Tm (BR-02) Tj ET
+157.04 494.40 m 572.00 494.40 l S
+157.04 520.80 m 157.04 494.40 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 509.80 Tm (Django password validation is enabled \(similarity, minimum length, common-password, and numeric-password) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 500.60 Tm (validators\). The application does not implement a separate rule requiring at least one letter and one number.) Tj ET
+572.00 520.80 m 572.00 494.40 l S
+40.00 520.80 m 572.00 520.80 l S
+40.00 468.00 m 157.04 468.00 l S
+40.00 494.40 m 40.00 468.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 483.40 Tm (BR-03) Tj ET
+157.04 468.00 m 572.00 468.00 l S
+157.04 494.40 m 157.04 468.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 483.40 Tm (Registration permits Buyer and Seller roles only. Administrator accounts are established through administrative) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 474.20 Tm (setup; the user model assigns the Administrator role to superusers.) Tj ET
+572.00 494.40 m 572.00 468.00 l S
+40.00 494.40 m 572.00 494.40 l S
+40.00 450.00 m 157.04 450.00 l S
+40.00 468.00 m 40.00 450.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 457.00 Tm (BR-04) Tj ET
+157.04 450.00 m 572.00 450.00 l S
+157.04 468.00 m 157.04 450.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 457.00 Tm (Usernames are required and unique. Login uses Django authentication with username and password.) Tj ET
+572.00 468.00 m 572.00 450.00 l S
+40.00 468.00 m 572.00 468.00 l S
+40.00 423.60 m 157.04 423.60 l S
+40.00 450.00 m 40.00 423.60 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 439.00 Tm (BR-05) Tj ET
+157.04 423.60 m 572.00 423.60 l S
+157.04 450.00 m 157.04 423.60 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 439.00 Tm (Seller registration requires a shop name. Other profile fields such as contact number, barangay, bio, and) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 429.80 Tm (profile photo may be blank.) Tj ET
+572.00 450.00 m 572.00 423.60 l S
+40.00 450.00 m 572.00 450.00 l S
+40.00 397.20 m 157.04 397.20 l S
+40.00 423.60 m 40.00 397.20 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 412.60 Tm (BR-06) Tj ET
+157.04 397.20 m 572.00 397.20 l S
+157.04 423.60 m 157.04 397.20 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 412.60 Tm (Listing title is required, has a model maximum of 120 characters, and the form requires at least 3 characters.) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 403.40 Tm (Description is required and must contain at least 10 characters; no application maximum is defined.) Tj ET
+572.00 423.60 m 572.00 397.20 l S
+40.00 423.60 m 572.00 423.60 l S
+40.00 370.80 m 157.04 370.80 l S
+40.00 397.20 m 40.00 370.80 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 386.20 Tm (BR-07) Tj ET
+157.04 370.80 m 572.00 370.80 l S
+157.04 397.20 m 157.04 370.80 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 386.20 Tm (Listing price must be at least PHP 0.01. The DecimalField supports up to 999,999.99; there is no separate PHP) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 377.00 Tm (99,999.99 ceiling.) Tj ET
+572.00 397.20 m 572.00 370.80 l S
+40.00 397.20 m 572.00 397.20 l S
+40.00 344.40 m 157.04 344.40 l S
+40.00 370.80 m 40.00 344.40 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 359.80 Tm (BR-08) Tj ET
+157.04 344.40 m 572.00 344.40 l S
+157.04 370.80 m 157.04 344.40 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 359.80 Tm (A listing may have at most five photos. Each uploaded listing photo must be a valid image and no larger than 5) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 350.60 Tm (MB.) Tj ET
+572.00 370.80 m 572.00 344.40 l S
+40.00 370.80 m 572.00 370.80 l S
+40.00 326.40 m 157.04 326.40 l S
+40.00 344.40 m 40.00 326.40 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 333.40 Tm (BR-09) Tj ET
+157.04 326.40 m 572.00 326.40 l S
+157.04 344.40 m 157.04 326.40 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 333.40 Tm (A draft can be saved without photos, but it cannot be published until it has at least one photo.) Tj ET
+572.00 344.40 m 572.00 326.40 l S
+40.00 344.40 m 572.00 344.40 l S
+40.00 300.00 m 157.04 300.00 l S
+40.00 326.40 m 40.00 300.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 315.40 Tm (BR-10) Tj ET
+157.04 300.00 m 572.00 300.00 l S
+157.04 326.40 m 157.04 300.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 315.40 Tm (Only a Seller can create listings. A seller can access and change only their own listings. Role checks protect) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 306.20 Tm (seller and administrator pages.) Tj ET
+572.00 326.40 m 572.00 300.00 l S
+40.00 326.40 m 572.00 326.40 l S
+40.00 273.60 m 157.04 273.60 l S
+40.00 300.00 m 40.00 273.60 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 289.00 Tm (BR-11) Tj ET
+157.04 273.60 m 572.00 273.60 l S
+157.04 300.00 m 157.04 273.60 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 289.00 Tm (Marketplace results contain only PUBLISHED listings whose sellers are active. Listing browse and listing detail) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 279.80 Tm (require authentication.) Tj ET
+572.00 300.00 m 572.00 273.60 l S
+40.00 300.00 m 572.00 300.00 l S
+40.00 238.00 m 157.04 238.00 l S
+40.00 273.60 m 40.00 238.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 262.60 Tm (BR-12) Tj ET
+157.04 238.00 m 572.00 238.00 l S
+157.04 273.60 m 157.04 238.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 262.60 Tm (Listing states are DRAFT, PUBLISHED, and SOLD. Sellers may publish drafts with photos, unpublish published) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 253.40 Tm (listings, or mark published listings SOLD. SOLD listings cannot be edited, republished, or otherwise) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 244.20 Tm (status-changed.) Tj ET
+572.00 273.60 m 572.00 238.00 l S
+40.00 273.60 m 572.00 273.60 l S
+40.00 211.60 m 157.04 211.60 l S
+40.00 238.00 m 40.00 211.60 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 227.00 Tm (BR-13) Tj ET
+157.04 211.60 m 572.00 211.60 l S
+157.04 238.00 m 157.04 211.60 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 227.00 Tm (Administrators may view all listing states, unpublish published listings, and delete listings. Seller deletion) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 217.80 Tm (is limited to the sellerPHPs own listings.) Tj ET
+572.00 238.00 m 572.00 211.60 l S
+40.00 238.00 m 572.00 238.00 l S
+40.00 185.20 m 157.04 185.20 l S
+40.00 211.60 m 40.00 185.20 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 200.60 Tm (BR-14) Tj ET
+157.04 185.20 m 572.00 185.20 l S
+157.04 211.60 m 157.04 185.20 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 200.60 Tm (No 5-failed-login lockout, 30-minute inactivity timeout, account soft-delete workflow, or custom password reset) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 191.40 Tm (workflow is implemented.) Tj ET
+572.00 211.60 m 572.00 185.20 l S
+40.00 211.60 m 572.00 211.60 l S
+BT /F2 14 Tf 0.210 0.360 0.260 rg 1 0 0 1 40.00 152.20 Tm (6. As-Built Data Model) Tj ET
+BT /F1 9 Tf 0.120 0.180 0.140 rg 1 0 0 1 40.00 133.20 Tm (The application has three project-defined Django models. Categories and listing states are choices on the Listing) Tj ET
+BT /F1 9 Tf 0.120 0.180 0.140 rg 1 0 0 1 40.00 120.20 Tm (model, not separate category tables. User sessions and standard authentication/admin records are provided by Django.) Tj ET
+.60 G .5 w
+q .863 .910 .875 rg 40.00 94.20 532.00 18.00 re f Q
+40.00 94.20 m 157.04 94.20 l S
+40.00 112.20 m 40.00 94.20 l S
+BT /F2 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 101.20 Tm (Model) Tj ET
+157.04 94.20 m 572.00 94.20 l S
+157.04 112.20 m 157.04 94.20 l S
+BT /F2 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 101.20 Tm (Key fields and relationships) Tj ET
+572.00 112.20 m 572.00 94.20 l S
+40.00 112.20 m 572.00 112.20 l S
+40.00 58.60 m 157.04 58.60 l S
+40.00 94.20 m 40.00 58.60 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 83.20 Tm (CustomUser) Tj ET
+157.04 58.60 m 572.00 58.60 l S
+157.04 94.20 m 157.04 58.60 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 83.20 Tm (Extends Django AbstractUser. Adds unique email \(including a case-insensitive uniqueness constraint\), role) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 74.00 Tm (\(BUYER/SELLER/ADMIN\), contact_number, barangay, city \(default Cebu City\), shop_name, bio, and profile_photo.) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 64.80 Tm (Inherited username, names, password hash, active/staff/superuser flags, and timestamps are also available.) Tj ET
+572.00 94.20 m 572.00 58.60 l S
+40.00 94.20 m 572.00 94.20 l S
+.65 G .5 w
+40 28 m 572 28 l S
+BT /F1 7 Tf .35 .40 .36 rg 1 0 0 1 40 16 Tm (UkayTaNa - Final SRS) Tj ET
+BT /F1 7 Tf .35 .40 .36 rg 1 0 0 1 527 16 Tm (3 / 5) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 15167 >>
+stream
+q .863 .910 .875 rg 40.00 730.00 532.00 18.00 re f Q
+40.00 730.00 m 157.04 730.00 l S
+40.00 748.00 m 40.00 730.00 l S
+BT /F2 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 737.00 Tm (Model) Tj ET
+157.04 730.00 m 572.00 730.00 l S
+157.04 748.00 m 157.04 730.00 l S
+BT /F2 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 737.00 Tm (Key fields and relationships) Tj ET
+572.00 748.00 m 572.00 730.00 l S
+40.00 748.00 m 572.00 748.00 l S
+40.00 694.40 m 157.04 694.40 l S
+40.00 730.00 m 40.00 694.40 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 719.00 Tm (Listing) Tj ET
+157.04 694.40 m 572.00 694.40 l S
+157.04 730.00 m 157.04 694.40 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 719.00 Tm (Foreign key to CustomUser as seller; title; category choice \(Tops, Dresses, Bottoms, Outerwear, Activewear,) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 709.80 Tm (Sleepwear, Other\); description; size choice; condition choice; decimal price; status \(DRAFT/PUBLISHED/SOLD\);) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 700.60 Tm (created_at and updated_at.) Tj ET
+572.00 730.00 m 572.00 694.40 l S
+40.00 730.00 m 572.00 730.00 l S
+40.00 668.00 m 157.04 668.00 l S
+40.00 694.40 m 40.00 668.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 683.40 Tm (ListingPhoto) Tj ET
+157.04 668.00 m 572.00 668.00 l S
+157.04 694.40 m 157.04 668.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 683.40 Tm (Foreign key to Listing; stored image field; uploaded_at. Related photos are ordered by upload time and primary) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 674.20 Tm (key. Maximum count is enforced by the listing form, not a database cardinality constraint.) Tj ET
+572.00 694.40 m 572.00 668.00 l S
+40.00 694.40 m 572.00 694.40 l S
+40.00 641.60 m 157.04 641.60 l S
+40.00 668.00 m 40.00 641.60 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 657.00 Tm (Django-managed records) Tj ET
+157.04 641.60 m 572.00 641.60 l S
+157.04 668.00 m 157.04 641.60 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 657.00 Tm (Authentication, permissions, sessions, and admin use DjangoPHPs built-in models and tables. There is no custom) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 161.04 647.80 Tm (Profile, Store, StoreHours, Conversation, Message, Category, or ActivityLog model.) Tj ET
+572.00 668.00 m 572.00 641.60 l S
+40.00 668.00 m 572.00 668.00 l S
+BT /F2 14 Tf 0.210 0.360 0.260 rg 1 0 0 1 40.00 608.60 Tm (7. Interface, Security, and Operational Notes) Tj ET
+BT /F1 9 Tf 0.120 0.180 0.140 rg 1 0 0 1 40.00 589.60 Tm (The application uses Django authentication, password hashing/validation, CSRF middleware, role checks, login-required) Tj ET
+BT /F1 9 Tf 0.120 0.180 0.140 rg 1 0 0 1 40.00 576.60 Tm (views, and owner checks for listing operations. Password recovery and anonymous marketplace browsing are not provided.) Tj ET
+BT /F1 9 Tf 0.120 0.180 0.140 rg 1 0 0 1 40.00 563.60 Tm (DjangoPHPs configured session defaults are used; the project does not configure a 30-minute inactivity expiry.) Tj ET
+BT /F1 9 Tf 0.120 0.180 0.140 rg 1 0 0 1 40.00 543.60 Tm (Database and storage connection values are supplied through environment variables. Production mode requires PostgreSQL) Tj ET
+BT /F1 9 Tf 0.120 0.180 0.140 rg 1 0 0 1 40.00 530.60 Tm (settings and complete Supabase Storage configuration; local media storage is available when DEBUG is enabled. Actual) Tj ET
+BT /F1 9 Tf 0.120 0.180 0.140 rg 1 0 0 1 40.00 517.60 Tm (deployment hosting, domain, production configuration, and live behavior were not independently verified for this) Tj ET
+BT /F1 9 Tf 0.120 0.180 0.140 rg 1 0 0 1 40.00 504.60 Tm (review.) Tj ET
+BT /F1 9 Tf 0.120 0.180 0.140 rg 1 0 0 1 40.00 484.60 Tm (Payment, checkout, delivery, reservation, and meetup scheduling are outside the current system. Listing details tell) Tj ET
+BT /F1 9 Tf 0.120 0.180 0.140 rg 1 0 0 1 40.00 471.60 Tm (users that payment and meetup arrangements are made directly with the seller.) Tj ET
+BT /F2 14 Tf 0.210 0.360 0.260 rg 1 0 0 1 40.00 440.60 Tm (8. Future Work - Not Implemented) Tj ET
+BT /F1 9 Tf 0.120 0.180 0.140 rg 1 0 0 1 40.00 421.60 Tm (These items appeared in the supplied earlier SDD or represent capabilities implied by its problem statement. They are) Tj ET
+BT /F1 9 Tf 0.120 0.180 0.140 rg 1 0 0 1 40.00 408.60 Tm (not current system requirements and must not be presented as completed features.) Tj ET
+.60 G .5 w
+q .863 .910 .875 rg 40.00 382.60 532.00 18.00 re f Q
+40.00 382.60 m 71.92 382.60 l S
+40.00 400.60 m 40.00 382.60 l S
+BT /F2 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 389.60 Tm (ID) Tj ET
+71.92 382.60 m 178.32 382.60 l S
+71.92 400.60 m 71.92 382.60 l S
+BT /F2 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 75.92 389.60 Tm (Proposed feature) Tj ET
+178.32 382.60 m 369.84 382.60 l S
+178.32 400.60 m 178.32 382.60 l S
+BT /F2 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 182.32 389.60 Tm (Current status / evidence) Tj ET
+369.84 382.60 m 572.00 382.60 l S
+369.84 400.60 m 369.84 382.60 l S
+BT /F2 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 373.84 389.60 Tm (Future-work scope) Tj ET
+572.00 400.60 m 572.00 382.60 l S
+40.00 400.60 m 572.00 400.60 l S
+40.00 347.00 m 71.92 347.00 l S
+40.00 382.60 m 40.00 347.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 371.60 Tm (FW-01) Tj ET
+71.92 347.00 m 178.32 347.00 l S
+71.92 382.60 m 71.92 347.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 75.92 371.60 Tm (Verified thrift-store) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 75.92 362.40 Tm (directory and map) Tj ET
+178.32 347.00 m 369.84 347.00 l S
+178.32 382.60 m 178.32 347.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 182.32 371.60 Tm (Not implemented. No store model, store routes, map) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 182.32 362.40 Tm (UI, geospatial data, store-hours data, or map) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 182.32 353.20 Tm (provider integration exists.) Tj ET
+369.84 347.00 m 572.00 347.00 l S
+369.84 382.60 m 369.84 347.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 373.84 371.60 Tm (Add store records, locations, verification workflow,) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 373.84 362.40 Tm (hours/open-now status, map/search UI, and) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 373.84 353.20 Tm (administrator maintenance.) Tj ET
+572.00 382.60 m 572.00 347.00 l S
+40.00 382.60 m 572.00 382.60 l S
+40.00 311.40 m 71.92 311.40 l S
+40.00 347.00 m 40.00 311.40 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 336.00 Tm (FW-02) Tj ET
+71.92 311.40 m 178.32 311.40 l S
+71.92 347.00 m 71.92 311.40 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 75.92 336.00 Tm (Store filters and) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 75.92 326.80 Tm (listing-to-store) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 75.92 317.60 Tm (association) Tj ET
+178.32 311.40 m 369.84 311.40 l S
+178.32 347.00 m 178.32 311.40 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 182.32 336.00 Tm (Not implemented. Marketplace filters do not) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 182.32 326.80 Tm (include store; Listing has no store foreign key.) Tj ET
+369.84 311.40 m 572.00 311.40 l S
+369.84 347.00 m 369.84 311.40 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 373.84 336.00 Tm (Add optional verified-store association and) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 373.84 326.80 Tm (store-based marketplace filters.) Tj ET
+572.00 347.00 m 572.00 311.40 l S
+40.00 347.00 m 572.00 347.00 l S
+40.00 275.80 m 71.92 275.80 l S
+40.00 311.40 m 40.00 275.80 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 300.40 Tm (FW-03) Tj ET
+71.92 275.80 m 178.32 275.80 l S
+71.92 311.40 m 71.92 275.80 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 75.92 300.40 Tm (Buyer-seller messaging) Tj ET
+178.32 275.80 m 369.84 275.80 l S
+178.32 311.40 m 178.32 275.80 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 182.32 300.40 Tm (Not implemented. No conversation/message models or) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 182.32 291.20 Tm (messaging routes/pages exist.) Tj ET
+369.84 275.80 m 572.00 275.80 l S
+369.84 311.40 m 369.84 275.80 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 373.84 300.40 Tm (Add listing-linked conversations, participant) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 373.84 291.20 Tm (authorization, message history, and notification) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 373.84 282.00 Tm (behavior.) Tj ET
+572.00 311.40 m 572.00 275.80 l S
+40.00 311.40 m 572.00 311.40 l S
+40.00 240.20 m 71.92 240.20 l S
+40.00 275.80 m 40.00 240.20 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 264.80 Tm (FW-04) Tj ET
+71.92 240.20 m 178.32 240.20 l S
+71.92 275.80 m 71.92 240.20 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 75.92 264.80 Tm (Login-attempt lockout and) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 75.92 255.60 Tm (inactivity expiry) Tj ET
+178.32 240.20 m 369.84 240.20 l S
+178.32 275.80 m 178.32 240.20 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 182.32 264.80 Tm (Not implemented. No failed-login counter/lock) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 182.32 255.60 Tm (timer or 30-minute session timeout configuration) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 182.32 246.40 Tm (exists.) Tj ET
+369.84 240.20 m 572.00 240.20 l S
+369.84 275.80 m 369.84 240.20 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 373.84 264.80 Tm (Define lockout thresholds and idle-expiration policy,) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 373.84 255.60 Tm (implement, and test.) Tj ET
+572.00 275.80 m 572.00 240.20 l S
+40.00 275.80 m 572.00 275.80 l S
+40.00 186.20 m 71.92 186.20 l S
+40.00 240.20 m 40.00 186.20 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 229.20 Tm (FW-05) Tj ET
+71.92 186.20 m 178.32 186.20 l S
+71.92 240.20 m 71.92 186.20 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 75.92 229.20 Tm (Soft deletion and account) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 75.92 220.00 Tm (lifecycle workflow) Tj ET
+178.32 186.20 m 369.84 186.20 l S
+178.32 240.20 m 178.32 186.20 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 182.32 229.20 Tm (Not implemented as described in the earlier SDD.) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 182.32 220.00 Tm (Django account deactivation is available through) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 182.32 210.80 Tm (admin, but there is no soft-delete flow, automatic) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 182.32 201.60 Tm (listing unpublishing, or retained-message) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 182.32 192.40 Tm (behavior.) Tj ET
+369.84 186.20 m 572.00 186.20 l S
+369.84 240.20 m 369.84 186.20 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 373.84 229.20 Tm (Define account deletion/deactivation semantics and) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 373.84 220.00 Tm (retention requirements; implement lifecycle handling.) Tj ET
+572.00 240.20 m 572.00 186.20 l S
+40.00 240.20 m 572.00 240.20 l S
+40.00 159.80 m 71.92 159.80 l S
+40.00 186.20 m 40.00 159.80 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 175.20 Tm (FW-06) Tj ET
+71.92 159.80 m 178.32 159.80 l S
+71.92 186.20 m 71.92 159.80 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 75.92 175.20 Tm (Activity log and recent) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 75.92 166.00 Tm (activity feed) Tj ET
+178.32 159.80 m 369.84 159.80 l S
+178.32 186.20 m 178.32 159.80 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 182.32 175.20 Tm (Not implemented. No ActivityLog model or dashboard) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 182.32 166.00 Tm (activity feed exists.) Tj ET
+369.84 159.80 m 572.00 159.80 l S
+369.84 186.20 m 369.84 159.80 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 373.84 175.20 Tm (Record defined user/listing/store events and display) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 373.84 166.00 Tm (role-appropriate activity.) Tj ET
+572.00 186.20 m 572.00 159.80 l S
+40.00 186.20 m 572.00 186.20 l S
+40.00 124.20 m 71.92 124.20 l S
+40.00 159.80 m 40.00 124.20 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 148.80 Tm (FW-07) Tj ET
+71.92 124.20 m 178.32 124.20 l S
+71.92 159.80 m 71.92 124.20 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 75.92 148.80 Tm (Seller listing quota) Tj ET
+178.32 124.20 m 369.84 124.20 l S
+178.32 159.80 m 178.32 124.20 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 182.32 148.80 Tm (Not implemented. There is no 50-published-listing) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 182.32 139.60 Tm (limit.) Tj ET
+369.84 124.20 m 572.00 124.20 l S
+369.84 159.80 m 369.84 124.20 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 373.84 148.80 Tm (Decide whether a quota is required; if approved,) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 373.84 139.60 Tm (enforce it during publish and validate concurrent) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 373.84 130.40 Tm (updates.) Tj ET
+572.00 159.80 m 572.00 124.20 l S
+40.00 159.80 m 572.00 159.80 l S
+40.00 88.60 m 71.92 88.60 l S
+40.00 124.20 m 40.00 88.60 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 113.20 Tm (FW-08) Tj ET
+71.92 88.60 m 178.32 88.60 l S
+71.92 124.20 m 71.92 88.60 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 75.92 113.20 Tm (Public seller storefront) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 75.92 104.00 Tm (and active-listing summary) Tj ET
+178.32 88.60 m 369.84 88.60 l S
+178.32 124.20 m 178.32 88.60 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 182.32 113.20 Tm (Not implemented. Profile pages show the signed-in) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 182.32 104.00 Tm (userPHPs own details; listing details show basic) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 182.32 94.80 Tm (seller/shop/location information only.) Tj ET
+369.84 88.60 m 572.00 88.60 l S
+369.84 124.20 m 369.84 88.60 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 373.84 113.20 Tm (Add public seller pages and a published-listing) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 373.84 104.00 Tm (summary with privacy rules.) Tj ET
+572.00 124.20 m 572.00 88.60 l S
+40.00 124.20 m 572.00 124.20 l S
+40.00 62.20 m 71.92 62.20 l S
+40.00 88.60 m 40.00 62.20 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 77.60 Tm (FW-09) Tj ET
+71.92 62.20 m 178.32 62.20 l S
+71.92 88.60 m 71.92 62.20 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 75.92 77.60 Tm (Password recovery) Tj ET
+178.32 62.20 m 369.84 62.20 l S
+178.32 88.60 m 178.32 62.20 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 182.32 77.60 Tm (Not implemented. Password-reset routes are not) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 182.32 68.40 Tm (exposed and the login page has no recovery link.) Tj ET
+369.84 62.20 m 572.00 62.20 l S
+369.84 88.60 m 369.84 62.20 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 373.84 77.60 Tm (Add secure reset tokens, email delivery, expiry, and) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 373.84 68.40 Tm (recovery tests if required.) Tj ET
+572.00 88.60 m 572.00 62.20 l S
+40.00 88.60 m 572.00 88.60 l S
+.65 G .5 w
+40 28 m 572 28 l S
+BT /F1 7 Tf .35 .40 .36 rg 1 0 0 1 40 16 Tm (UkayTaNa - Final SRS) Tj ET
+BT /F1 7 Tf .35 .40 .36 rg 1 0 0 1 527 16 Tm (4 / 5) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 5246 >>
+stream
+q .863 .910 .875 rg 40.00 730.00 532.00 18.00 re f Q
+40.00 730.00 m 71.92 730.00 l S
+40.00 748.00 m 40.00 730.00 l S
+BT /F2 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 737.00 Tm (ID) Tj ET
+71.92 730.00 m 178.32 730.00 l S
+71.92 748.00 m 71.92 730.00 l S
+BT /F2 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 75.92 737.00 Tm (Proposed feature) Tj ET
+178.32 730.00 m 369.84 730.00 l S
+178.32 748.00 m 178.32 730.00 l S
+BT /F2 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 182.32 737.00 Tm (Current status / evidence) Tj ET
+369.84 730.00 m 572.00 730.00 l S
+369.84 748.00 m 369.84 730.00 l S
+BT /F2 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 373.84 737.00 Tm (Future-work scope) Tj ET
+572.00 748.00 m 572.00 730.00 l S
+40.00 748.00 m 572.00 748.00 l S
+40.00 694.40 m 71.92 694.40 l S
+40.00 730.00 m 40.00 694.40 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 719.00 Tm (FW-10) Tj ET
+71.92 694.40 m 178.32 694.40 l S
+71.92 730.00 m 71.92 694.40 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 75.92 719.00 Tm (In-app purchase, payment,) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 75.92 709.80 Tm (or meetup workflow) Tj ET
+178.32 694.40 m 369.84 694.40 l S
+178.32 730.00 m 178.32 694.40 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 182.32 719.00 Tm (Not implemented and not part of the current) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 182.32 709.80 Tm (application boundary. Arrangements are external to) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 182.32 700.60 Tm (the system.) Tj ET
+369.84 694.40 m 572.00 694.40 l S
+369.84 730.00 m 369.84 694.40 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 373.84 719.00 Tm (Only consider after product scope, payment provider,) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 373.84 709.80 Tm (safety, and operational requirements are approved.) Tj ET
+572.00 730.00 m 572.00 694.40 l S
+40.00 730.00 m 572.00 730.00 l S
+BT /F2 14 Tf 0.210 0.360 0.260 rg 1 0 0 1 40.00 661.40 Tm (9. Implementation Traceability) Tj ET
+.60 G .5 w
+q .863 .910 .875 rg 40.00 636.40 532.00 18.00 re f Q
+40.00 636.40 m 183.64 636.40 l S
+40.00 654.40 m 40.00 636.40 l S
+BT /F2 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 643.40 Tm (Requirement area) Tj ET
+183.64 636.40 m 572.00 636.40 l S
+183.64 654.40 m 183.64 636.40 l S
+BT /F2 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 187.64 643.40 Tm (Primary implementation evidence) Tj ET
+572.00 654.40 m 572.00 636.40 l S
+40.00 654.40 m 572.00 654.40 l S
+40.00 610.00 m 183.64 610.00 l S
+40.00 636.40 m 40.00 610.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 625.40 Tm (Accounts and profiles) Tj ET
+183.64 610.00 m 572.00 610.00 l S
+183.64 636.40 m 183.64 610.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 187.64 625.40 Tm (accounts/models.py; accounts/forms.py; accounts/views.py; accounts/urls.py; templates/registration/;) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 187.64 616.20 Tm (templates/accounts/) Tj ET
+572.00 636.40 m 572.00 610.00 l S
+40.00 636.40 m 572.00 636.40 l S
+40.00 592.00 m 183.64 592.00 l S
+40.00 610.00 m 40.00 592.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 599.00 Tm (Dashboards and role access) Tj ET
+183.64 592.00 m 572.00 592.00 l S
+183.64 610.00 m 183.64 592.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 187.64 599.00 Tm (dashboard/views.py; dashboard/urls.py; accounts/mixins.py; templates/dashboard/) Tj ET
+572.00 610.00 m 572.00 592.00 l S
+40.00 610.00 m 572.00 610.00 l S
+40.00 574.00 m 183.64 574.00 l S
+40.00 592.00 m 40.00 574.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 581.00 Tm (Marketplace and listing lifecycle) Tj ET
+183.64 574.00 m 572.00 574.00 l S
+183.64 592.00 m 183.64 574.00 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 187.64 581.00 Tm (listings/models.py; listings/forms.py; listings/views.py; listings/urls.py; templates/listings/) Tj ET
+572.00 592.00 m 572.00 574.00 l S
+40.00 592.00 m 572.00 592.00 l S
+40.00 547.60 m 183.64 547.60 l S
+40.00 574.00 m 40.00 547.60 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 563.00 Tm (Database, media, and security) Tj ET
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 553.80 Tm (settings) Tj ET
+183.64 547.60 m 572.00 547.60 l S
+183.64 574.00 m 183.64 547.60 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 187.64 563.00 Tm (ukaytana/settings.py; ukaytana/urls.py) Tj ET
+572.00 574.00 m 572.00 547.60 l S
+40.00 574.00 m 572.00 574.00 l S
+40.00 529.60 m 183.64 529.60 l S
+40.00 547.60 m 40.00 529.60 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 44.00 536.60 Tm (Behavioral verification) Tj ET
+183.64 529.60 m 572.00 529.60 l S
+183.64 547.60 m 183.64 529.60 l S
+BT /F1 7.3 Tf 0.120 0.180 0.140 rg 1 0 0 1 187.64 536.60 Tm (accounts/tests.py; dashboard/tests.py; listings/tests.py) Tj ET
+572.00 547.60 m 572.00 529.60 l S
+40.00 547.60 m 572.00 547.60 l S
+BT /F1 9 Tf 0.120 0.180 0.140 rg 1 0 0 1 40.00 507.60 Tm (Document control: Version 3.0 is the as-built requirements baseline for the repository reviewed on December 6, 2026.) Tj ET
+BT /F1 9 Tf 0.120 0.180 0.140 rg 1 0 0 1 40.00 494.60 Tm (Features listed in Section 8 remain proposed future work until implemented and verified.) Tj ET
+.65 G .5 w
+40 28 m 572 28 l S
+BT /F1 7 Tf .35 .40 .36 rg 1 0 0 1 40 16 Tm (UkayTaNa - Final SRS) Tj ET
+BT /F1 7 Tf .35 .40 .36 rg 1 0 0 1 527 16 Tm (5 / 5) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 13 0 R >>
+endobj
+xref
+0 15
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000148 00000 n 
+0000000245 00000 n 
+0000000347 00000 n 
+0000004109 00000 n 
+0000004245 00000 n 
+0000017409 00000 n 
+0000017545 00000 n 
+0000032473 00000 n 
+0000032610 00000 n 
+0000047830 00000 n 
+0000047968 00000 n 
+0000053266 00000 n 
+trailer
+<< /Size 15 /Root 1 0 R >>
+startxref
+53404
+%%EOF
