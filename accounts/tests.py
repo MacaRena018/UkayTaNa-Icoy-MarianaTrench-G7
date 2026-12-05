@@ -1,10 +1,6 @@
 from django.contrib.auth import get_user_model
-from django.contrib.auth.tokens import default_token_generator
-from django.core import mail
-from django.test import TestCase, override_settings
+from django.test import TestCase
 from django.urls import reverse
-from django.utils.encoding import force_bytes
-from django.utils.http import urlsafe_base64_encode
 
 
 User = get_user_model()
@@ -124,6 +120,16 @@ class AccountAuthenticationTests(TestCase):
         self.assertContains(response, "Please enter a correct username")
         self.assertFalse(response.wsgi_request.user.is_authenticated)
 
+    def test_password_recovery_route_is_not_available(self):
+        response = self.client.get("/accounts/password_reset/")
+
+        self.assertEqual(response.status_code, 404)
+
+    def test_login_page_has_no_password_recovery_link(self):
+        response = self.client.get(reverse("login"))
+
+        self.assertNotContains(response, "Forgot your password?")
+
     def test_logout_ends_session(self):
         self.client.force_login(self.user)
 
@@ -156,83 +162,3 @@ class AccountAuthenticationTests(TestCase):
         self.user.refresh_from_db()
         self.assertEqual(self.user.email, "updated@example.com")
         self.assertEqual(self.user.first_name, "Updated")
-
-
-@override_settings(
-    EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend",
-    DEFAULT_FROM_EMAIL="noreply@example.test",
-)
-class PasswordRecoveryTests(TestCase):
-    def setUp(self):
-        self.user = User.objects.create_user(
-            username="buyer",
-            email="buyer@example.com",
-            password="Original-Strong-Password!2030",
-            role=User.Role.BUYER,
-        )
-
-    def request_reset(self, email=None):
-        return self.client.post(
-            reverse("password_reset"),
-            {"email": email or self.user.email},
-        )
-
-    def get_reset_confirm_path(self):
-        uid = urlsafe_base64_encode(force_bytes(self.user.pk))
-        token = default_token_generator.make_token(self.user)
-        return reverse(
-            "password_reset_confirm",
-            kwargs={"uidb64": uid, "token": token},
-        )
-
-    def test_login_page_links_to_password_recovery(self):
-        response = self.client.get(reverse("login"))
-
-        self.assertContains(response, reverse("password_reset"))
-
-    def test_reset_request_sends_email_with_reset_link(self):
-        response = self.request_reset()
-
-        self.assertRedirects(response, reverse("password_reset_done"))
-        self.assertEqual(len(mail.outbox), 1)
-        self.assertEqual(mail.outbox[0].to, [self.user.email])
-        self.assertIn("/accounts/reset/", mail.outbox[0].body)
-
-    def test_unknown_email_gets_same_response_without_sending_email(self):
-        known_response = self.request_reset()
-        unknown_response = self.request_reset("unknown@example.com")
-
-        self.assertEqual(known_response.url, unknown_response.url)
-        self.assertEqual(len(mail.outbox), 1)
-
-    def test_valid_reset_token_changes_password(self):
-        response = self.client.get(self.get_reset_confirm_path(), follow=True)
-        self.assertContains(response, "Choose a new password")
-        confirm_path = response.request["PATH_INFO"]
-        new_password = "BrandNew-Strong-Password!2040"
-
-        response = self.client.post(
-            confirm_path,
-            {
-                "new_password1": new_password,
-                "new_password2": new_password,
-            },
-        )
-
-        self.assertRedirects(response, reverse("password_reset_complete"))
-        self.user.refresh_from_db()
-        self.assertTrue(self.user.check_password(new_password))
-        self.assertFalse(self.user.check_password("Original-Strong-Password!2030"))
-
-    def test_invalid_reset_token_does_not_change_password(self):
-        uid = urlsafe_base64_encode(force_bytes(self.user.pk))
-        response = self.client.get(
-            reverse(
-                "password_reset_confirm",
-                kwargs={"uidb64": uid, "token": "invalid-token"},
-            )
-        )
-
-        self.assertContains(response, "Reset link is invalid or expired")
-        self.user.refresh_from_db()
-        self.assertTrue(self.user.check_password("Original-Strong-Password!2030"))

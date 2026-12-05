@@ -12,11 +12,37 @@ if not SECRET_KEY:
     raise ImproperlyConfigured("Set SECRET_KEY in your .env file.")
 
 DEBUG = os.getenv("DEBUG", "False").lower() in {"true", "1", "yes"}
+allowed_hosts_setting = os.getenv(
+    "ALLOWED_HOSTS", "127.0.0.1,localhost" if DEBUG else ""
+)
 ALLOWED_HOSTS = [
     host.strip()
-    for host in os.getenv("ALLOWED_HOSTS", "127.0.0.1,localhost").split(",")
+    for host in allowed_hosts_setting.split(",")
     if host.strip()
 ]
+CSRF_TRUSTED_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv("CSRF_TRUSTED_ORIGINS", "").split(",")
+    if origin.strip()
+]
+if not DEBUG:
+    if not ALLOWED_HOSTS:
+        raise ImproperlyConfigured(
+            "Set ALLOWED_HOSTS to your production hostname."
+        )
+    if not CSRF_TRUSTED_ORIGINS:
+        raise ImproperlyConfigured(
+            "Set CSRF_TRUSTED_ORIGINS to your production HTTPS origin."
+        )
+    if any(not origin.startswith("https://") for origin in CSRF_TRUSTED_ORIGINS):
+        raise ImproperlyConfigured(
+            "CSRF_TRUSTED_ORIGINS must use HTTPS in production."
+        )
+
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+SECURE_SSL_REDIRECT = not DEBUG
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -32,6 +58,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -92,10 +119,16 @@ TIME_ZONE = "Asia/Manila"
 USE_I18N = True
 USE_TZ = True
 
-STATIC_URL = "static/"
+STATIC_URL = "/static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
+STATICFILES_BACKEND = (
+    "django.contrib.staticfiles.storage.StaticFilesStorage"
+    if DEBUG
+    else "whitenoise.storage.CompressedManifestStaticFilesStorage"
+)
 
 supabase_storage_env = {
     "bucket_name": os.getenv("SUPABASE_STORAGE_BUCKET", "").strip(),
@@ -138,7 +171,7 @@ if configured_storage_values:
             },
         },
         "staticfiles": {
-            "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+            "BACKEND": STATICFILES_BACKEND,
         },
     }
 elif DEBUG:
@@ -147,7 +180,7 @@ elif DEBUG:
             "BACKEND": "django.core.files.storage.FileSystemStorage",
         },
         "staticfiles": {
-            "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+            "BACKEND": STATICFILES_BACKEND,
         },
     }
 else:
@@ -161,51 +194,3 @@ AUTH_USER_MODEL = "accounts.CustomUser"
 LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "dashboard"
 LOGOUT_REDIRECT_URL = "login"
-
-SMTP_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
-EMAIL_BACKEND = os.getenv("EMAIL_BACKEND") or (
-    "django.core.mail.backends.console.EmailBackend"
-    if DEBUG
-    else SMTP_BACKEND
-)
-EMAIL_HOST = os.getenv("EMAIL_HOST", "").strip()
-try:
-    EMAIL_PORT = int(os.getenv("EMAIL_PORT", "587"))
-except ValueError as exc:
-    raise ImproperlyConfigured("EMAIL_PORT must be an integer.") from exc
-EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER", "")
-EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "")
-EMAIL_USE_TLS = os.getenv(
-    "EMAIL_USE_TLS", "false" if DEBUG else "true"
-).lower() in {"true", "1", "yes"}
-EMAIL_USE_SSL = os.getenv("EMAIL_USE_SSL", "false").lower() in {
-    "true",
-    "1",
-    "yes",
-}
-DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "").strip()
-if DEBUG and not DEFAULT_FROM_EMAIL:
-    DEFAULT_FROM_EMAIL = "webmaster@localhost"
-
-if EMAIL_USE_TLS and EMAIL_USE_SSL:
-    raise ImproperlyConfigured("Use either EMAIL_USE_TLS or EMAIL_USE_SSL, not both.")
-
-if not DEBUG and EMAIL_BACKEND == SMTP_BACKEND:
-    missing_email_settings = [
-        name
-        for name, value in (
-            ("EMAIL_HOST", EMAIL_HOST),
-            ("DEFAULT_FROM_EMAIL", DEFAULT_FROM_EMAIL),
-        )
-        if not value
-    ]
-    if missing_email_settings:
-        raise ImproperlyConfigured(
-            "Set production email settings in .env: "
-            + ", ".join(missing_email_settings)
-            + "."
-        )
-    if not (EMAIL_USE_TLS or EMAIL_USE_SSL):
-        raise ImproperlyConfigured(
-            "Enable TLS or SSL for production SMTP email."
-        )

@@ -33,7 +33,7 @@ def image_upload(name="photo.png", color=(255, 0, 0), content_type="image/png"):
     return SimpleUploadedFile(name, content.getvalue(), content_type=content_type)
 
 
-@override_settings(DEBUG=False)
+@override_settings(DEBUG=False, SECURE_SSL_REDIRECT=False)
 class ErrorPageTests(TestCase):
     def test_unknown_url_uses_custom_404_page(self):
         response = self.client.get("/this-page-does-not-exist/")
@@ -42,6 +42,17 @@ class ErrorPageTests(TestCase):
         self.assertTemplateUsed(response, "404.html")
         self.assertContains(response, "Page not found", status_code=404)
         self.assertNotContains(response, "Traceback", status_code=404)
+
+    @override_settings(DEBUG=True, ALLOWED_HOSTS=["testserver"])
+    def test_unknown_url_uses_custom_404_page_when_debug_is_enabled(self):
+        response = self.client.get("/this-page-does-not-exist/")
+
+        self.assertEqual(response.status_code, 404)
+        self.assertTemplateUsed(response, "404.html")
+        self.assertContains(
+            response, "Oops, this page is off the rack.", status_code=404
+        )
+        self.assertNotContains(response, "Technical 404", status_code=404)
 
     def test_missing_listing_id_uses_custom_404_page(self):
         seller = CustomUser.objects.create_user(

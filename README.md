@@ -64,11 +64,69 @@ Run the automated checks with `python manage.py check`. Django uses PostgreSQL
 for the app and test database; the configured PostgreSQL user must be allowed
 to create test databases.
 
-For production password reset email delivery, configure `EMAIL_HOST`,
-`EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `EMAIL_USE_TLS` or
-`EMAIL_USE_SSL`, and `DEFAULT_FROM_EMAIL` in `.env`. Use a verified sender
-address. Do not commit email credentials.
+## Production deployment on Render
 
+The branded 404 and 500 pages are used when `DEBUG=False`. With `DEBUG=True`,
+Django intentionally displays its technical debug page instead. The production
+configuration below sets `DEBUG=False` and serves collected static files with
+WhiteNoise.
+
+The deployment changes follow this branch order: `fix/invalid` →
+`deploy/production-settings` → `develop` → `main`. Render should deploy only
+from `main`, after the changes have been reviewed and merged through that
+sequence.
+
+1. **Prepare the hosted services.** Create a Supabase PostgreSQL database and a
+   private Storage bucket. Keep the database and S3-compatible Storage
+   connection values available for Render environment variables. Rotate any
+   Storage credentials that were previously committed or shared.
+2. **Promote the code through the project branches.** Push the completed
+   deployment work on `deploy/production-settings`, merge that branch into
+   `develop`, then merge the updated `develop` branch into `main`. Confirm the
+   `fix/invalid` change is included before promoting `develop`.
+3. **Create the Render service.** In Render, choose **New > Web Service**, link
+   this GitHub repository, and set the branch to `main`.
+4. **Set the build command** to:
+
+   ```text
+   pip install -r requirements.txt && python manage.py collectstatic --no-input
+   ```
+
+5. **Set the start command** to:
+
+   ```text
+   python manage.py migrate --noinput && gunicorn ukaytana.wsgi:application --bind 0.0.0.0:$PORT --workers 1 --threads 2 --timeout 120
+   ```
+
+6. **Add environment variables in Render.** Never commit their values. Set:
+
+   - `SECRET_KEY`: generate a new, private Django secret in Render.
+   - `DEBUG`: `False`.
+   - `ALLOWED_HOSTS`: the exact Render hostname, without `https://`.
+   - `CSRF_TRUSTED_ORIGINS`: the exact HTTPS origin, for example
+     `https://your-service.onrender.com`.
+   - `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT`, and
+     `DB_SSLMODE=require`: values from Supabase PostgreSQL.
+   - `SUPABASE_STORAGE_BUCKET`, `SUPABASE_S3_ENDPOINT_URL`,
+     `SUPABASE_S3_REGION`, `SUPABASE_S3_ACCESS_KEY_ID`, and
+     `SUPABASE_S3_SECRET_ACCESS_KEY`: values for the private bucket.
+
+   The production settings reject missing host/CSRF configuration, database
+   credentials, and Storage settings.
+7. **Deploy and verify.** Wait for the build and startup to succeed. Confirm
+   migrations completed in the deploy logs, then open the public HTTPS URL
+   without signing in to Render. Check that CSS and images load, try an invalid
+   URL and confirm the branded 404 (not Django's debug page), and test login
+   and buyer/seller/admin flows.
+8. **Create demo data.** Create the administrator with
+   `python manage.py createsuperuser` using Render Shell if available, or run
+   it from a trusted local environment configured for the hosted database.
+   Register buyer and seller accounts through the deployed site, add sample
+   listings and photos, and keep demo passwords out of source control.
+
+Render's free web services may sleep when idle, so the first request after a
+period of inactivity can take longer. A Render URL and HTTPS certificate are
+provided by the platform; no Render login is needed for public visitors.
 ## Tests
 
 Activate the virtual environment, configure a test-capable PostgreSQL database
@@ -88,9 +146,6 @@ requests.
   unique email addresses, validated email, and matching passwords.
 - Django authentication with hashed passwords, login, POST logout, and
   login-protected profile pages.
-- Password recovery using time-limited reset links. In development, reset
-  emails are printed in the server console; production requires SMTP settings
-  in `.env`.
 - Role-specific dashboards with server-side access checks.
 - Personal profile viewing and editing, including seller shop details and an
   optional profile photo.
