@@ -27,60 +27,7 @@ account. The administrator account can modify demo data.
 | Seller | `tonystark` | `avengers123` |
 | Buyer | `katniss.ev` | `hunger123` |
 
-## Local setup (Windows PowerShell)
-
-1. Create and activate a virtual environment:
-
-   ```powershell
-   py -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-   ```
-
-2. Install Python dependencies:
-
-   ```powershell
-   python -m pip install -r requirements.txt
-   ```
-
-3. Copy `.env.example` to `.env` and set a private `SECRET_KEY` and the
-   PostgreSQL connection values. For a local PostgreSQL server, set
-   `DB_SSLMODE=disable`; for Supabase, use the database host and credentials
-   from its connection settings and keep SSL enabled.
-
-   ```powershell
-   Copy-Item .env.example .env
-   ```
-
-   Never commit `.env` or share its credentials. For persistent photo storage,
-   configure all five `SUPABASE_*` values in `.env` using the S3 endpoint,
-   region, bucket, and server-side access keys from your Supabase Storage
-   settings. Create a private bucket; the app generates temporary signed URLs
-   when displaying images. These S3 access keys have full storage access and
-   must remain server-side.
-
-   With `DEBUG=True`, leaving all `SUPABASE_*` storage values blank uses local
-   storage for development only. Production (`DEBUG=False`) requires the full
-   Supabase Storage configuration and an HTTPS endpoint.
-
-4. Create the database tables and an administrator account:
-
-   ```powershell
-   python manage.py migrate
-   python manage.py createsuperuser
-   ```
-
-5. Start the Django development server:
-
-   ```powershell
-   python manage.py runserver
-   ```
-
-   Open `http://127.0.0.1:8000/`. Registration is at
-   `http://127.0.0.1:8000/accounts/signup/`.
-
-Run the automated checks with `python manage.py check`. Django uses PostgreSQL
-for the app and test database; the configured PostgreSQL user must be allowed
-to create test databases.
+## Note : DO NOT COPY PASTE, PASSWORDS SHOULD BE INPUTTED MANUALLY
 
 ## Production deployment on Render
 
