@@ -9,6 +9,24 @@ and application data.
 - Python 3.11 or newer
 - PostgreSQL, or a Supabase PostgreSQL database
 
+## Live deployment
+
+- **Deployment:** [https://ukaytana.onrender.com](https://ukaytana.onrender.com)
+- **Public GitHub repository:**
+  [MacaRena018/UkayTaNa-Icoy-MarianaTrench-G7](https://github.com/MacaRena018/UkayTaNa-Icoy-MarianaTrench-G7)
+
+### Evaluation test accounts
+
+These are disposable test accounts for project evaluation. Their passwords
+are intentionally shared for testing; do not reuse them for any personal
+account. The administrator account can modify demo data.
+
+| Role | Username | Test password |
+| --- | --- | --- |
+| Administrator | `admin` | `pass1` |
+| Seller | `tonystark` | `avengers123` |
+| Buyer | `katniss.ev` | `hunger123` |
+
 ## Local setup (Windows PowerShell)
 
 1. Create and activate a virtual environment:
@@ -71,21 +89,22 @@ Django intentionally displays its technical debug page instead. The production
 configuration below sets `DEBUG=False` and serves collected static files with
 WhiteNoise.
 
-The deployment changes follow this branch order: `fix/invalid` →
-`deploy/production-settings` → `develop` → `main`. Render should deploy only
-from `main`, after the changes have been reviewed and merged through that
-sequence.
+The deployment was completed from the public `main` branch after the changes
+were reviewed on `develop`. The project branch flow was
+`fix/invalid` → `deploy/production-settings` → `develop` → `main`. Render is
+connected to `main`, so changes merged there trigger the production deployment.
+The first deployment completed successfully: Render reported the service live,
+static files collected, no pending migrations, and Gunicorn running.
 
 1. **Prepare the hosted services.** Create a Supabase PostgreSQL database and a
-   private Storage bucket. Keep the database and S3-compatible Storage
-   connection values available for Render environment variables. Rotate any
-   Storage credentials that were previously committed or shared.
-2. **Promote the code through the project branches.** Push the completed
-   deployment work on `deploy/production-settings`, merge that branch into
-   `develop`, then merge the updated `develop` branch into `main`. Confirm the
-   `fix/invalid` change is included before promoting `develop`.
-3. **Create the Render service.** In Render, choose **New > Web Service**, link
-   this GitHub repository, and set the branch to `main`.
+   private Storage bucket. Use the database and S3-compatible Storage values
+   from Supabase as Render environment variables. Keep credentials out of
+   source control.
+2. **Promote reviewed code.** Merge changes through `develop` into `main`.
+   Render deploys the `main` branch.
+3. **Create the Render service.** Choose **New > Web Service**, link this
+   repository, set the branch to `main`, and choose a service name. The deployed
+   URL is shown on the Render service Overview page.
 4. **Set the build command** to:
 
    ```text
@@ -113,20 +132,24 @@ sequence.
 
    The production settings reject missing host/CSRF configuration, database
    credentials, and Storage settings.
-7. **Deploy and verify.** Wait for the build and startup to succeed. Confirm
-   migrations completed in the deploy logs, then open the public HTTPS URL
+7. **Deploy and verify.** Wait for the build and startup to succeed. The
+   deployment log should show collected static files, migrations applied (or
+   no migrations pending), and Gunicorn starting. Open the public HTTPS URL
    without signing in to Render. Check that CSS and images load, try an invalid
    URL and confirm the branded 404 (not Django's debug page), and test login
    and buyer/seller/admin flows.
-8. **Create demo data.** Create the administrator with
-   `python manage.py createsuperuser` using Render Shell if available, or run
-   it from a trusted local environment configured for the hosted database.
-   Register buyer and seller accounts through the deployed site, add sample
-   listings and photos, and keep demo passwords out of source control.
 
 Render's free web services may sleep when idle, so the first request after a
 period of inactivity can take longer. A Render URL and HTTPS certificate are
 provided by the platform; no Render login is needed for public visitors.
+
+### Before submission
+
+- Open the deployment link in a private/incognito window and test login and a
+  core marketplace flow, such as browsing or managing a listing.
+- Confirm the GitHub repository is public and the final SRS PDF is in `docs/`.
+- Open the site shortly before submitting so the free Render service is awake;
+  its first request after sleeping may be slow.
 ## Tests
 
 Activate the virtual environment, configure a test-capable PostgreSQL database
